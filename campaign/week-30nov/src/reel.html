@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Weekly reel engine (week of 30 Nov). reel.html?v=<day> builds that day's beats from days.js. One headline per beat (kinetic, rotating entrance fx),
+     an optional liquid-glass component, background flips per beat, a punch + shake on each beat for the trap days, and a shared end card.
+     Every beat starts on the track's beat grid (B). Deterministic: render.js calls renderAt(t). -->
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&display=block" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#fff}
+#v{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Outfit,sans-serif;font-weight:600;-webkit-font-smoothing:antialiased}
+#stage,#bg{position:absolute;inset:0}
+.aura{position:absolute;border-radius:50%;filter:blur(60px)}
+.bt{position:absolute;inset:0;visibility:hidden}
+.h{position:absolute;left:40px;right:40px;text-align:center;letter-spacing:-.045em;line-height:1}
+.h2{display:block;margin-top:.08em}
+.g{position:absolute;isolation:isolate;overflow:hidden;color:#0D1B2A;background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.36));
+  box-shadow:0 24px 60px rgba(13,27,42,.14),inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 0 0 1.3px rgba(255,255,255,.7)}
+.chip{height:112px;padding:0 42px 0 26px;border-radius:56px;display:flex;align-items:center;gap:20px;font-size:40px;white-space:nowrap}
+.ic{width:72px;height:72px;border-radius:36px;display:flex;align-items:center;justify-content:center;font-size:40px;color:#fff;flex:none}
+.row{left:120px;width:840px;height:132px;border-radius:38px;display:flex;align-items:center;gap:24px;padding:0 30px;font-size:38px;white-space:nowrap}
+.pill{height:62px;min-width:86px;padding:0 20px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;color:#0D1B2A;flex:none}
+.pl{height:104px;padding:0 40px;border-radius:52px;display:flex;align-items:center;font-size:42px;font-weight:700;white-space:nowrap}
+</style></head><body>
+<div id="v"><div id="stage"><div id="bg"></div>
+  <div class="aura" id="au1" style="left:80px;top:980px;width:520px;height:320px;opacity:0"></div>
+  <div class="aura" id="au2" style="left:520px;top:1080px;width:480px;height:300px;opacity:0"></div>
+  <div id="beats"></div>
+</div></div>
+<script src="days.js"></script>
+<script src="liquid-glass.js"></script>
+<script>
+const D = DAYS[new URLSearchParams(location.search).get('v') || 'mon'];
+const $ = id => document.getElementById(id), el = (tag, cls, css, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (css) e.style.cssText = css; if (html != null) e.innerHTML = html; return e; };
+const cl = x => Math.max(0, Math.min(1, x)), p = (t, a, d) => cl((t - a) / d);
+const eo = x => 1 - Math.pow(1 - x, 3), eb = x => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+let acc = 0; const T = D.beats.map(b => { const s = acc * D.B; acc += b.n; return s; });
+const END = window.END = acc * D.B + .25;
+const glass = [];
+D.beats.forEach((b, i) => {
+  const box = el('div', 'bt'); box.id = 'b' + i; $('beats').appendChild(box); b.box = box;
+  if (b.end) {
+    b.logo = el('img', '', 'position:absolute;left:215px;top:800px;width:650px'); b.logo.src = 'img/wm_navy.png'; box.appendChild(b.logo);
+    b.tag = el('div', 'h', 'top:1000px;font-size:48px;font-weight:500;letter-spacing:-.02em;color:#0D1B2A', 'Stress about work, not bookings.'); box.appendChild(b.tag);
+    b.ln = el('div', 'g pl', 'top:1110px;font-size:36px;font-weight:600;height:92px', b.line); box.appendChild(b.ln); glass.push(b.ln);
+    return;
+  }
+  const top = b.top ?? (b.c ? 560 : 760 - (b.h.includes('<br>') || b.h2 ? b.size * .5 : 0));
+  b.hd = el('div', 'h', `top:${top}px;font-size:${b.size}px;color:${b.fg}`, b.h + (b.h2 ? `<span class="h2" style="opacity:0">${b.h2}</span>` : '')); box.appendChild(b.hd);
+  const c = b.c; if (!c) return; b.parts = [];
+  const y0 = (b.top ?? 560) + b.size * (b.h.includes('<br>') || b.h2 ? 2.2 : 1.25) + 60;
+  if (c.type === 'chip' || c.type === 'type') {
+    const ch = el('div', 'g chip', `top:${y0}px`, `<div class="ic" style="background:${c.color}"><i class="ph-fill ${c.icon}"></i></div><span>${c.text}</span>`); box.appendChild(ch); b.parts.push(ch); glass.push(ch);
+    if (c.type === 'type') { ch.style.fontSize = '34px'; b.typeSpan = ch.querySelector('span'); }
+  } else if (c.type === 'rows') {
+    c.items.forEach((it, j) => { const r = el('div', 'g row', `top:${y0 + j * 152}px`, (it.pill ? `<div class="pill" style="background:${it.pc}">${it.pill}</div>` : `<div class="ic" style="background:${it.pc}"><i class="ph-fill ${it.icon}"></i></div>`) + it.text); box.appendChild(r); b.parts.push(r); glass.push(r); });
+  } else if (c.type === 'pills') {
+    let x = 0, y = y0; const rows = [[]];
+    c.items.forEach((it, j) => { const pl = el('div', 'g pl', `top:${y}px`, it); if (c.sel === j) { pl.style.background = '#2AA8F2'; pl.style.color = '#fff'; } if (c.mint) pl.style.background = 'rgba(95,216,160,.55)'; box.appendChild(pl); b.parts.push(pl); glass.push(pl); });
+  } else if (c.type === 'invoice') {
+    const iv = el('div', 'g', `left:150px;top:${y0}px;width:780px;height:470px;border-radius:48px;padding:44px 48px`,
+      `<div style="font-size:30px;color:#5B6676">${c.no}</div><div style="font-size:44px;margin-top:10px">${c.who}</div><div style="font-size:96px;font-weight:700;letter-spacing:-.04em;margin-top:24px">${c.amt}</div>
+       <div style="display:inline-flex;align-items:center;gap:12px;margin-top:26px;height:70px;padding:0 26px;border-radius:22px;background:#2AA8F2;color:#fff;font-size:30px"><i class="ph-bold ph-credit-card"></i>${c.foot}</div>`); box.appendChild(iv); b.parts.push(iv); glass.push(iv);
+  } else if (c.type === 'button') {
+    const bt = el('div', '', `position:absolute;left:240px;top:${y0 + 40}px;width:600px;height:150px;border-radius:75px;background:#0D1B2A;color:#fff;display:flex;align-items:center;justify-content:center;gap:18px;font-size:48px;box-shadow:0 30px 60px rgba(13,27,42,.25)`, `<i class="ph-bold ph-check-circle" style="color:#5FD8A0"></i>${c.text}`); box.appendChild(bt); b.parts.push(bt); b.btn = bt;
+  } else if (c.type === 'steps') {
+    const ph = el('div', 'g', `left:150px;top:${y0 - 40}px;width:780px;height:820px;border-radius:56px;padding:44px`,
+      `<div style="display:flex;align-items:center;gap:18px"><div style="width:84px;height:84px;border-radius:24px;background:#F5A623;display:flex;align-items:center;justify-content:center;font-size:40px;color:#0D1B2A"><i class="ph-fill ph-lightning"></i></div><div><div style="font-size:38px">${c.brand}</div><div style="font-size:26px;font-weight:500;color:#5B6676">your job status</div></div></div>` +
+      c.items.map((s, j) => `<div class="st" style="display:flex;align-items:center;gap:22px;margin-top:${j ? 36 : 56}px;font-size:40px;color:#9AA3AF"><div class="dot" style="width:64px;height:64px;border-radius:32px;border:4px solid #D5DAE1;display:flex;align-items:center;justify-content:center;color:#fff;font-size:34px"><i class="ph-bold ph-check"></i></div>${s}</div>`).join('')); box.appendChild(ph); b.parts.push(ph); glass.push(ph); b.steps = [...ph.querySelectorAll('.st')];
+  }
+});
+const AUR = [['#2AA8F2', '#E0218A'], ['#F5A623', '#2AA8F2'], ['#5FD8A0', '#F5A623'], ['#E0218A', '#2AA8F2']];
+function lay(b) { // centre chips / pills (pills wrap in rows of two)
+  if (b.end) { b.ln.style.left = ((1080 - b.ln.offsetWidth) / 2) + 'px'; return; }
+  if (!b.c) return; const c = b.c;
+  if (c.type === 'chip' || c.type === 'type') b.parts[0].style.left = ((1080 - b.parts[0].offsetWidth) / 2) + 'px';
+  if (c.type === 'pills') { const y0 = parseFloat(b.parts[0].style.top); for (let r = 0; r < b.parts.length; r += 2) { const a = b.parts[r], z = b.parts[r + 1], w = a.offsetWidth + (z ? z.offsetWidth + 24 : 0); a.style.left = ((1080 - w) / 2) + 'px'; a.style.top = (y0 + (r / 2) * 128) + 'px'; if (z) { z.style.left = ((1080 - w) / 2 + a.offsetWidth + 24) + 'px'; z.style.top = a.style.top; } } }
+  if (b.end) b.ln.style.left = ((1080 - b.ln.offsetWidth) / 2) + 'px';
+}
+function fx(e, t, a, kind) {
+  const k = p(t, a, .16), m = 1 - Math.pow(1 - p(t, a, .2), 5);
+  if (kind === 0) { e.style.transform = `scale(${1 + .4 * (1 - eo(k))})`; e.style.filter = `blur(${14 * (1 - k)}px)`; }
+  else if (kind === 1) { e.style.transform = `translateY(${110 * (1 - eb(p(t, a, .3)))}px)`; e.style.filter = `blur(${8 * (1 - k)}px)`; }
+  else if (kind === 2) { e.style.transform = `translateX(${520 * (1 - m)}px) skewX(${-12 * (1 - m)}deg)`; e.style.filter = `blur(${10 * (1 - m)}px)`; }
+  else { e.style.transform = `scale(${1 + 1.2 * (1 - m)})`; e.style.filter = 'none'; e.style.opacity = cl(p(t, a, .06) * 2); }
+}
+function rise(e, t, a) { const k = p(t, a, .3); e.style.opacity = t >= a ? cl(k * 2.5) : 0; e.style.transform = `translateY(${70 * (1 - eb(k))}px)`; }
+
+window.renderAt = function (t) {
+  let cur = 0; T.forEach((s, i) => { if (t >= s) cur = i; });
+  D.beats.forEach((b, i) => b.box.style.visibility = i === cur ? 'visible' : 'hidden');
+  const b = D.beats[cur], a = T[cur], dur = b.n * D.B;
+  $('bg').style.background = b.end ? '#fff' : b.bg;
+  const [c1, c2] = AUR[cur % 4], showAura = !!b.c || b.end; $('au1').style.background = c1; $('au2').style.background = c2; $('au1').style.opacity = $('au2').style.opacity = showAura ? (b.bg === '#fff' || b.end ? .3 : .22) : 0;
+  // beat punch
+  let q = 0; if (D.punch) { const k = Math.floor((t + 1e-6) / D.B), ph = t - k * D.B; if (ph < .22) q = 1 - ph / .22; }
+  $('stage').style.transform = q ? `scale(${1 + .03 * q}) translate(${Math.sin(t * 173) * 8 * q}px,${Math.cos(t * 151) * 8 * q}px)` : 'none';
+  if (b.end) { fx(b.logo, t, a, 0); b.logo.style.opacity = 1; lay(b); rise(b.tag, t, a + D.B * .6); rise(b.ln, t, a + D.B * 1.2); return; }
+  b.hd.style.opacity = 1; fx(b.hd, t, a, cur % 4);
+  const h2 = b.hd.querySelector('.h2'); if (h2) { const k = p(t, a + dur / 2, .2); h2.style.opacity = t >= a + dur / 2 ? 1 : 0; h2.style.transform = `scale(${1 + .3 * (1 - eo(k))})`; }
+  if (!b.c) return; lay(b); const c = b.c;
+  if (c.type === 'rows' || c.type === 'pills') b.parts.forEach((e, j) => rise(e, t, a + j * c.stagger * D.B + (c.type === 'rows' ? .05 : D.B * .5)));
+  else if (c.type === 'steps') { rise(b.parts[0], t, a + .1); b.steps.forEach((s, j) => { const on = t >= a + D.B * (1 + j * c.stagger), d = s.querySelector('.dot'); s.style.color = on ? '#0D1B2A' : '#9AA3AF'; d.style.background = on ? (j === 3 ? '#5FD8A0' : '#2AA8F2') : 'transparent'; d.style.borderColor = on ? 'transparent' : '#D5DAE1'; d.style.transform = on ? `scale(${1 + .25 * (1 - eo(p(t, a + D.B * (1 + j * c.stagger), .25)))})` : 'none'; }); }
+  else { b.parts.forEach(e => rise(e, t, a + .08)); if (c.type === 'type') { const n = Math.ceil(cl((t - a - .15) / (dur * .7)) * c.text.length); b.typeSpan.textContent = c.text.slice(0, Math.max(1, n)); }
+    if (c.type === 'button') { const pr = t - a - dur * .45; b.btn.style.transform += ` scale(${pr < 0 ? 1 : pr < .08 ? 1 - .1 * pr / .08 : .9 + .1 * eo(p(pr, .08, .2))})`; } }
+};
+(async () => {
+  await document.fonts.load("600 200px Outfit"); await document.fonts.load("500 40px Outfit"); await document.fonts.load('40px Phosphor-Bold'); await document.fonts.load('40px Phosphor-Fill');
+  await document.fonts.ready; await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => i.onload = i.onerror = r)));
+  D.beats.forEach(b => { if (b.c?.type === 'type') { b.typeSpan.textContent = b.c.text; b.parts[0].style.width = b.parts[0].offsetWidth + 'px'; } });
+  D.beats.forEach(b => { b.box.style.visibility = 'visible'; lay(b); }); glass.forEach(g => liquidGlass(g, { scale: -60, chroma: 4, blur: 6 })); D.beats.forEach(b => b.box.style.visibility = 'hidden');
+  renderAt(0); await new Promise(r => setTimeout(r, 300)); document.body.dataset.ready = '1';
+})();
+</script>
+</body></html>
