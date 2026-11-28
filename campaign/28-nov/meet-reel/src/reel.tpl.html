@@ -1,0 +1,180 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- "Meet LazyTradie" voice-driven reel (28 Nov). Opens on the owner's snow-hook last frame (Uploads/28 nov/snow-hook-last-frame.webp):
+     the snowball pops into a white circle that fills the screen, then the voiceover (ElevenLabs "Addison", slowed 7 % with atempo 0.93) drives everything.
+     Every caption word and graphic is keyed to faster-whisper word timestamps (WORDS, + VO_IN). No SFX. Low BGM (Cloudsystem "Street Voyage" from 10 s).
+     Palette: white main, amber, sky/cyan, magenta, light mint green (T1 · Auto-book), navy type. Sky section for "Meet LazyTradie". Liquid glass on the UI.
+     Facts: Ruby answers calls + texts in the business's name, asks questions, checks live slots, books; T1 auto-book, T2 confirm, T3 emergency alerts; free to get started. -->
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=block" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#fff}
+#v{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Outfit,sans-serif;font-weight:600;-webkit-font-smoothing:antialiased;color:#0D1B2A;background:#fff}
+.abs{position:absolute}
+.sc{position:absolute;inset:0;visibility:hidden}
+.aura{position:absolute;border-radius:50%;filter:blur(60px)}
+.cap{position:absolute;left:70px;right:70px;text-align:center;letter-spacing:-.035em;line-height:1.02}
+.cap .w{display:inline-block;margin:0 .12em;opacity:0}
+.g{position:absolute;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,.34));
+  box-shadow:0 24px 60px rgba(13,27,42,.13),inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 0 0 1.3px rgba(255,255,255,.7)}
+.card{left:150px;width:780px;height:150px;border-radius:40px;display:flex;align-items:center;gap:26px;padding:0 34px}
+.card .ic{width:92px;height:92px;border-radius:28px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:48px;flex:none}
+.card b{display:block;font-size:38px;font-weight:600;letter-spacing:-.02em}.card span{display:block;font-size:27px;font-weight:500;color:#5B6676;margin-top:4px}
+.bub{position:absolute;padding:24px 32px;border-radius:36px;font-size:34px;font-weight:500;line-height:1.28}
+.tier{left:120px;width:840px;height:170px;border-radius:44px;display:flex;align-items:center;gap:26px;padding:0 34px}
+.tier .pill{height:64px;padding:0 24px;border-radius:20px;display:flex;align-items:center;font-size:28px;font-weight:700;letter-spacing:.02em;flex:none}
+.tier b{font-size:40px;font-weight:600;letter-spacing:-.02em}
+.cal{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.cal div{height:86px;border-radius:20px;background:rgba(13,27,42,.06);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:600;color:#5B6676}
+#snow{position:absolute;inset:0;background:url(img/snow.png) center/cover no-repeat}
+#pop{position:absolute;border-radius:50%;background:#fff}
+</style></head><body>
+<div id="v">
+  <!-- S1 want to win more jobs? -->
+  <div class="sc" id="S1"><div class="cap" data-c="0-4" data-hl="4:#F5A623" style="top:760px;font-size:150px"></div></div>
+  <!-- S2 don't chase new leads (strike) -->
+  <div class="sc" id="S2"><div class="cap" data-c="5-8" style="top:780px;font-size:150px"></div>
+    <div class="abs" id="strike" style="left:150px;top:960px;height:22px;width:0;background:#E0218A;border-radius:11px;transform:rotate(-4deg)"></div></div>
+  <!-- S3 answer the ones already calling you + incoming cards -->
+  <div class="sc" id="S3"><div class="cap" data-c="9-14" data-hl="13:#2AA8F2,14:#2AA8F2" style="top:300px;font-size:104px"></div>
+    <div class="aura" style="left:120px;top:900px;width:460px;height:300px;background:#2AA8F2;opacity:.3"></div><div class="aura" style="left:520px;top:1050px;width:420px;height:280px;background:#5FD8A0;opacity:.28"></div>
+    <div class="g card" id="ic1" style="top:820px"><div class="ic" style="background:#2AA8F2"><i class="ph-fill ph-phone-incoming"></i></div><div><b>Incoming call</b><span>0412 ••• 381</span></div></div>
+    <div class="g card" id="ic2" style="top:990px"><div class="ic" style="background:#2AA8F2"><i class="ph-fill ph-phone-incoming"></i></div><div><b>Incoming call</b><span>0438 ••• 902</span></div></div>
+    <div class="g card" id="ic3" style="top:1160px"><div class="ic" style="background:#2AA8F2"><i class="ph-fill ph-phone-incoming"></i></div><div><b>Incoming call</b><span>0401 ••• 117</span></div></div>
+    <div class="g card" id="vm" style="top:1360px;opacity:0"><div class="ic" style="background:#E0218A"><i class="ph-fill ph-voicemail"></i></div><div><b>Leave a message…</b><span>after the tone</span></div></div>
+    <div class="cap" id="cap4" data-c="15-20" data-hl="20:#E0218A" style="top:300px;font-size:104px"></div>
+  </div>
+  <!-- S5 they just ring the next tradie on google -->
+  <div class="sc" id="S5"><div class="cap" data-c="21-28" data-hl="25:#E0218A,26:#E0218A" style="top:280px;font-size:100px"></div>
+    <div class="aura" style="left:160px;top:900px;width:460px;height:300px;background:#E0218A;opacity:.22"></div><div class="aura" style="left:520px;top:1080px;width:420px;height:280px;background:#2AA8F2;opacity:.25"></div>
+    <div class="g abs" id="srch" style="left:110px;top:760px;width:860px;height:760px;border-radius:50px">
+      <div class="abs" style="left:34px;right:34px;top:34px;height:96px;border-radius:48px;background:#fff;display:flex;align-items:center;gap:18px;padding:0 30px;font-size:34px;font-weight:500;box-shadow:0 6px 20px rgba(13,27,42,.07)"><i class="ph-bold ph-magnifying-glass" style="font-size:36px;color:#5B6676"></i>electrician near me</div>
+      <div class="abs sr" id="r1" style="left:34px;right:34px;top:170px;height:160px;border-radius:30px;background:rgba(255,255,255,.8);padding:26px 30px"><b style="font-size:34px">Sparks Electrical</b><div style="font-size:26px;font-weight:500;color:#5B6676;margin-top:6px">★ 4.8 · Open now · Call</div></div>
+      <div class="abs sr" id="r2" style="left:34px;right:34px;top:350px;height:160px;border-radius:30px;background:rgba(255,255,255,.8);padding:26px 30px"><b style="font-size:34px">Volt Bros Electric</b><div style="font-size:26px;font-weight:500;color:#5B6676;margin-top:6px">★ 4.7 · Open now · Call</div></div>
+      <div class="abs sr" id="r3" style="left:34px;right:34px;top:530px;height:160px;border-radius:30px;background:rgba(255,255,255,.8);padding:26px 30px"><b style="font-size:34px">Live Wire Co.</b><div style="font-size:26px;font-weight:500;color:#5B6676;margin-top:6px">★ 4.9 · Open now · Call</div></div>
+    </div>
+  </div>
+  <!-- S6 sky: meet LazyTradie -->
+  <div class="sc" id="S6">
+    <div class="abs" style="inset:0;background:linear-gradient(180deg,#4FA8F0 0%,#7CC3F7 38%,#BFE3FB 70%,#F2F9FF 100%)"></div>
+    <div class="abs" id="clouds" style="inset:0"></div>
+    <div class="g abs" id="skyp" style="left:110px;top:720px;width:860px;height:420px;border-radius:60px;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.2))">
+      <div class="abs" style="left:0;right:0;top:70px;text-align:center;font-size:48px;font-weight:500;color:#0D1B2A;opacity:.75;letter-spacing:-.02em">meet</div>
+      <img src="img/wm_navy.png" style="position:absolute;left:105px;top:160px;width:650px">
+    </div>
+  </div>
+  <!-- S7 Ruby answers your calls and texts in your business name -->
+  <div class="sc" id="S7"><div class="cap" data-c="32-41" data-hl="32:#2AA8F2,40:#F5A623,41:#F5A623" style="top:250px;font-size:92px"></div>
+    <div class="aura" style="left:120px;top:920px;width:460px;height:320px;background:#2AA8F2;opacity:.3"></div><div class="aura" style="left:520px;top:1080px;width:420px;height:280px;background:#F5A623;opacity:.25"></div>
+    <div class="g card" id="rc" style="top:820px;height:180px"><div class="ic" style="background:#2AA8F2;border-radius:50%">R</div><div><b>Ruby · on the line</b><span>answering for <b id="biz" style="display:inline;font-size:27px;color:#0D1B2A">Turner Electrical</b></span></div></div>
+    <div class="bub" id="rs1" style="left:150px;top:1060px;background:#fff;box-shadow:0 8px 22px rgba(13,27,42,.07);border-bottom-left-radius:12px">hey, can someone look at my switchboard?</div>
+    <div class="bub" id="rs2" style="right:150px;top:1210px;background:#2AA8F2;color:#fff;border-bottom-right-radius:12px">Hi! It's Ruby from Turner Electrical 👋</div>
+  </div>
+  <!-- S8 asks, checks your calendar, books the job -->
+  <div class="sc" id="S8"><div class="cap" data-c="42-53" data-hl="51:#F5A623,52:#F5A623,53:#F5A623" style="top:220px;font-size:86px"></div>
+    <div class="aura" style="left:120px;top:960px;width:460px;height:320px;background:#F5A623;opacity:.26"></div><div class="aura" style="left:520px;top:1100px;width:420px;height:280px;background:#5FD8A0;opacity:.26"></div>
+    <div class="bub" id="q1" style="right:150px;top:640px;background:#2AA8F2;color:#fff;border-bottom-right-radius:12px">What's the address, and is it urgent?</div>
+    <div class="g abs" id="calc" style="left:150px;top:820px;width:780px;height:470px;border-radius:44px;padding:36px">
+      <div style="font-size:32px;margin-bottom:22px;display:flex;align-items:center;gap:12px"><i class="ph-bold ph-calendar-dots" style="color:#2AA8F2"></i>This week</div>
+      <div class="cal" id="cal"></div>
+    </div>
+  </div>
+  <!-- S9 tiers -->
+  <div class="sc" id="S9"><div class="cap" id="tcap" style="top:250px;font-size:110px"></div>
+    <div class="aura" style="left:120px;top:900px;width:460px;height:340px;background:#5FD8A0;opacity:.28"></div><div class="aura" style="left:520px;top:1150px;width:420px;height:300px;background:#E0218A;opacity:.2"></div>
+    <div class="g tier" id="t1" style="top:760px"><div class="pill" style="background:#5FD8A0">T1 · Auto-book</div><b>Booked ✓</b></div>
+    <div class="g tier" id="t2" style="top:960px"><div class="pill" style="background:#F5A623">T2 · Confirm</div><b>Sent to you</b><div style="margin-left:auto;height:64px;padding:0 24px;border-radius:20px;background:#0D1B2A;color:#fff;display:flex;align-items:center;font-size:26px">Confirm</div></div>
+    <div class="g tier" id="t3" style="top:1160px"><div class="pill" style="background:#E0218A;color:#fff">T3 · Emergency</div><b>Alert on your phone</b><i class="ph-fill ph-siren" style="margin-left:auto;font-size:52px;color:#E0218A"></i></div>
+  </div>
+  <!-- S12 you just turn up and do the work -->
+  <div class="sc" id="S12"><div class="cap" data-c="69-76" data-hl="74:#F5A623,75:#F5A623,76:#F5A623" style="top:700px;font-size:140px"></div></div>
+  <!-- S13 end card -->
+  <div class="sc" id="S13">
+    <div class="aura" style="left:140px;top:1060px;width:440px;height:240px;background:#5FD8A0;opacity:.32"></div><div class="aura" style="left:520px;top:1080px;width:420px;height:220px;background:#F5A623;opacity:.3"></div>
+    <img class="abs" id="elogo" src="img/wm_navy.png" style="left:215px;top:760px;width:650px">
+    <div class="g abs" id="free" style="top:1010px;height:110px;padding:0 44px;border-radius:55px;display:flex;align-items:center;gap:16px;font-size:44px;font-weight:600"><i class="ph-bold ph-check-circle" style="color:#3CB27A"></i>Free to get started</div>
+    <div class="abs" id="etag" style="left:0;right:0;top:1180px;text-align:center;font-size:44px;font-weight:500;letter-spacing:-.02em">Stress about work, not bookings.</div>
+  </div>
+
+  <!-- opening: the hook's last frame, the snowball pops to white -->
+  <div id="snow"></div><div id="pop"></div>
+</div>
+<script src="liquid-glass.js"></script>
+<script>
+const WORDS = /*WORDS*/[];
+const VO_IN = 1.0, END = window.END = 36.0;
+const W = i => WORDS[i][0] + VO_IN, WE = i => WORDS[i][1] + VO_IN;
+const DISP = { 0: 'want', 29: 'meet', 30: 'LazyTradie.', 31: '', 77: 'LazyTradie.', 78: '' };
+const $ = id => document.getElementById(id);
+const cl = x => Math.max(0, Math.min(1, x)), p = (t, a, d) => cl((t - a) / d);
+const eo = x => 1 - Math.pow(1 - x, 3), eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, eb = x => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+// build kinetic captions from word ranges
+document.querySelectorAll('.cap[data-c]').forEach(c => {
+  const [a, b] = c.dataset.c.split('-').map(Number), hl = Object.fromEntries((c.dataset.hl || '').split(',').filter(Boolean).map(s => s.split(':')));
+  for (let i = a; i <= b; i++) { const s = document.createElement('span'); s.className = 'w'; s.dataset.i = i; const raw = DISP[i] ?? WORDS[i][2]; s.textContent = /^(Ruby|Google|LazyTradie)/.test(raw) ? raw : raw.toLowerCase(); if (hl[i]) s.style.color = hl[i]; if (s.textContent) c.appendChild(s); }
+});
+function words(t, root) { root.querySelectorAll('.w').forEach(s => { const a = W(+s.dataset.i) - .04, k = p(t, a, .16); s.style.opacity = t >= a ? cl(k * 2) : 0; s.style.transform = `translateY(${26 * (1 - eb(k))}px) scale(${.9 + .1 * eb(k)})`; }); }
+function rise(el, t, a, dy = 60) { const k = p(t, a, .35); el.style.opacity = t >= a ? cl(k * 2.5) : 0; el.style.transform = `translateY(${dy * (1 - eb(k))}px)`; }
+// calendar cells
+const CAL = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', '7am', '8am', '9am', '10am', '11am', '', '', '', '', '', '', '', '', '', ''];
+CAL.forEach((c, i) => { const d = document.createElement('div'); d.textContent = c; if (i < 5) { d.style.background = 'none'; d.style.height = '40px'; } $('cal').appendChild(d); });
+const FREE = [6, 8, 12, 14, 17, 19], PICK = 12;
+// clouds
+for (let i = 0; i < 9; i++) { const d = document.createElement('div'); d.className = 'abs'; Object.assign(d.style, { width: (380 + (i * 97) % 300) + 'px', height: (120 + (i * 53) % 80) + 'px', borderRadius: '50%', background: '#fff', filter: 'blur(28px)', opacity: .75 }); d.dataset.x = (i * 233) % 1200 - 200; d.dataset.y = 120 + (i * 211) % 1600; d.dataset.s = 6 + i * 2; $('clouds').appendChild(d); }
+
+const SC = [['S1', 0, 5], ['S2', 5, 9], ['S3', 9, 21], ['S5', 21, 29], ['S6', 29, 32], ['S7', 32, 42], ['S8', 42, 54], ['S9', 54, 69], ['S12', 69, 77], ['S13', 77, 83]];
+window.renderAt = function (t) {
+  // scene windows: from just before its first word to just before the next scene's first word
+  let cur = null;
+  SC.forEach(([id, a, b], j) => { const s0 = j === 0 ? VO_IN - .2 : W(a) - .25, s1 = j < SC.length - 1 ? W(SC[j + 1][1]) - .25 : END + 1; const vis = t >= s0 && t < s1; $(id).style.visibility = vis ? 'visible' : 'hidden'; if (vis) cur = [id, s0]; });
+  if (cur) { const [id, s0] = cur, k = p(t, s0, .3), el = $(id); el.style.opacity = id === 'S1' ? 1 : cl(k * 1.6); el.style.transform = `translateY(${30 * (1 - eo(k))}px)`; words(t, el); }
+
+  // S2 strike through "chase new leads"
+  $('strike').style.width = (800 * eo(p(t, WE(8) - .05, .3))) + 'px';
+  // S3/S4 incoming → voicemail
+  [['ic1', 11], ['ic2', 12], ['ic3', 13]].forEach(([id, i]) => { rise($(id), t, W(i)); const grey = t >= W(18); $(id).style.filter = grey ? `grayscale(1) opacity(${1 - .5 * p(t, W(18), .4)})` : 'none'; });
+  rise($('vm'), t, W(20), 40);
+  const s4 = t >= W(15) - .25; document.querySelector('#S3 .cap[data-c="9-14"]').style.visibility = s4 ? 'hidden' : 'inherit'; $('cap4').style.visibility = s4 ? 'inherit' : 'hidden';
+  // S5 search, the next tradie lights up
+  rise($('srch'), t, W(21) - .1, 80); ['r1', 'r2', 'r3'].forEach((id, i) => { const hot = i === 1 && t >= W(25); $(id).style.boxShadow = hot ? '0 0 0 5px #E0218A, 0 20px 40px rgba(224,33,138,.25)' : 'none'; $(id).style.transform = hot ? `scale(${1 + .04 * eb(p(t, W(25), .3))})` : 'none'; });
+  // S6 sky + clouds + glass panel
+  [...$('clouds').children].forEach(c => { c.style.left = (+c.dataset.x + (t - W(29)) * +c.dataset.s * 6) + 'px'; c.style.top = c.dataset.y + 'px'; });
+  const sk = p(t, W(29) - .1, .5); $('skyp').style.transform = `scale(${.86 + .14 * eb(sk)})`; $('skyp').style.opacity = cl(sk * 2);
+  // S7 Ruby card + texts
+  rise($('rc'), t, W(32)); rise($('rs1'), t, W(37) - .1, 40); rise($('rs2'), t, W(38) + .2, 40);
+  const bz = t >= W(40) ? 1 + .06 * Math.sin(p(t, W(40), .5) * Math.PI) : 1; $('biz').style.display = 'inline-block'; $('biz').style.transform = `scale(${bz})`; $('biz').style.color = t >= W(40) ? '#D98A0B' : '#0D1B2A';
+  // S8 question → calendar → booked
+  rise($('q1'), t, W(43), 40); rise($('calc'), t, W(47) - .1, 60);
+  [...$('cal').children].forEach((c, i) => { if (i < 10) return; const free = FREE.includes(i), lit = free && t >= W(48) + FREE.indexOf(i) * .07, booked = i === PICK && t >= W(51);
+    c.style.background = booked ? '#F5A623' : lit ? 'rgba(95,216,160,.35)' : 'rgba(13,27,42,.06)'; c.style.color = booked ? '#0D1B2A' : '#5B6676'; c.textContent = booked ? 'Booked' : lit ? 'free' : '';
+    c.style.transform = booked ? `scale(${1 + .12 * (1 - eo(p(t, W(51), .3)))})` : 'none'; });
+  // S9 tiers + caption that follows the voice
+  const tc = $('tcap'); const ph = t >= W(64) ? ['emergencies?', 'straight to your phone.', '#E0218A'] : t >= W(57) ? ['big jobs?', 'sent to you to confirm.', '#D98A0B'] : ['everyday jobs?', 'booked.', '#3CB27A'];
+  const st = t >= W(64) ? 64 : t >= W(57) ? 57 : 54, an = t >= W(64) ? 65 : t >= W(57) ? 59 : 56;
+  tc.innerHTML = `<span style="opacity:${p(t, W(st) - .05, .2)}">${ph[0]}</span><br><span style="font-size:.62em;color:${ph[2]};opacity:${p(t, W(an) - .05, .2)}">${ph[1]}</span>`;
+  rise($('t1'), t, W(56) - .1); rise($('t2'), t, W(59) - .1); rise($('t3'), t, W(65) - .1);
+  // S13 end card
+  const ek = p(t, W(77) - .1, .4); $('elogo').style.transform = `scale(${.9 + .1 * eb(ek)})`; $('elogo').style.opacity = cl(ek * 2);
+  const fr = $('free'); fr.style.left = ((1080 - fr.offsetWidth) / 2) + 'px'; rise(fr, t, W(79) - .05, 40); rise($('etag'), t, WE(82) + .3, 24);
+
+  // opening: snow frame 0–0.5 s, then the snowball (437, 1501) pops and fills the screen with white by 1.0 s
+  const sn = $('snow'), pp = $('pop');
+  if (t < 1.05) {
+    sn.style.visibility = 'visible'; pp.style.visibility = 'visible';
+    sn.style.transform = `scale(${1 + .04 * eio(p(t, 0, .9))})`; sn.style.transformOrigin = '437px 1501px';
+    const k = p(t, .45, .55), sq = t < .45 ? 0 : t < .55 ? -.25 * p(t, .45, .1) : 0;  // tiny squash, then burst
+    const r = 34 * (1 + sq) + 2300 * eio(k); pp.style.left = (437 - r) + 'px'; pp.style.top = (1501 - r) + 'px'; pp.style.width = pp.style.height = (2 * r) + 'px';
+    pp.style.opacity = t < .45 ? 0 : 1; pp.style.boxShadow = `0 0 ${80 * k}px ${40 * k}px rgba(255,255,255,.9)`;
+  } else { sn.style.visibility = 'hidden'; pp.style.visibility = 'hidden'; }
+};
+(async () => {
+  await document.fonts.load("600 150px Outfit"); await document.fonts.load("500 34px Outfit"); await document.fonts.load('48px Phosphor-Bold'); await document.fonts.load('48px Phosphor-Fill');
+  await document.fonts.ready; await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => i.onload = i.onerror = r)));
+  const im = new Image(); im.src = 'img/snow.png'; await im.decode();
+  ['ic1', 'ic2', 'ic3', 'vm', 'srch', 'skyp', 'rc', 'calc', 't1', 't2', 't3', 'free'].forEach(id => { const el = $(id); const sc = el.closest('.sc'); sc.style.visibility = 'visible'; liquidGlass(el, { scale: -60, chroma: 4, blur: 6 }); sc.style.visibility = 'hidden'; });
+  renderAt(0); await new Promise(r => setTimeout(r, 300)); document.body.dataset.ready = '1';
+})();
+</script>
+</body></html>
