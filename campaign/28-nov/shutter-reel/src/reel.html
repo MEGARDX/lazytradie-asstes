@@ -1,0 +1,130 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Shutter reel (28 Nov). 0–2 s: the owner's shutter hook's last frame (Uploads/28 nov/shutter-hook-last-frame.webp) held with a push-in,
+     then it SPLITS OPEN along the top-left → bottom-right diagonal (a light crack, then the halves slide apart) on the first 808 at 2.0 s, revealing the video behind.
+     10 s of motion graphics after that. Music: vaitsez rap type beat (Pixabay) from 10.16 s, so its first 808 (12.16 s) hits the split. 71.8 BPM, bar 3.36 s.
+     Trap energy: Inter Tight Black caps, punch zooms and shakes on the 808s. Navy base, amber, white, magenta, sky, liquid-glass chips.
+     Story (content-principles): 7:00am. shutter's up. → phone's going off → hands full → Ruby's got it → answered / booked / texted back / in your calendar /
+     emergency flagged / confirmation emailed → you didn't pick up once → open for business. Ruby features only (no Copilot claims), no 24/7. Deterministic. -->
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&display=block" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0D1B2A}
+#v{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'Inter Tight',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;background:#0D1B2A}
+#stage{position:absolute;inset:0}
+#bg{position:absolute;inset:0;background:#0D1B2A}
+.aura{position:absolute;border-radius:50%;filter:blur(60px)}
+.kw{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap;font-weight:900;letter-spacing:-.05em;line-height:.92;text-transform:uppercase;visibility:hidden}
+.g{position:absolute;isolation:isolate;overflow:hidden;visibility:hidden;color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.06));
+  box-shadow:0 24px 60px rgba(0,0,0,.35),inset 0 1.5px 0 rgba(255,255,255,.6),inset 0 0 0 1.3px rgba(255,255,255,.25)}
+.chip{height:110px;padding:0 40px 0 26px;border-radius:55px;display:flex;align-items:center;gap:20px;font-size:40px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.chip .ic{width:70px;height:70px;border-radius:35px;display:flex;align-items:center;justify-content:center;font-size:38px;color:#0D1B2A;flex:none}
+#shut{position:absolute;inset:0;pointer-events:none}
+#shut .half{position:absolute;inset:0;background:url(img/shutter.png) center/cover no-repeat}
+#crackline{position:absolute;inset:0}
+</style></head><body>
+<div id="v"><div id="stage">
+  <div id="bg"></div>
+  <div class="aura" id="au1" style="left:60px;top:1060px;width:520px;height:280px;background:#F5A623;opacity:0"></div>
+  <div class="aura" id="au2" style="left:520px;top:1100px;width:480px;height:260px;background:#E0218A;opacity:0"></div>
+
+  <div class="kw" id="k1" style="top:700px;font-size:250px;color:#F5A623">7:00am.</div>
+  <div class="kw" id="k2" style="top:690px;font-size:172px;color:#0D1B2A">shutter's<br>up.</div>
+  <div class="kw" id="k3" style="top:520px;font-size:170px">phone's<br>going <span style="color:#E0218A">off.</span></div>
+  <div class="g chip" id="ph" style="left:0;top:1040px"><div class="ic" style="background:#E0218A;color:#fff"><i class="ph-fill ph-phone-call"></i></div>3 calls · 2 texts</div>
+  <div class="kw" id="k4" style="top:740px;font-size:200px">hands<br><span style="color:#F5A623">full.</span></div>
+  <div class="kw" id="k5" style="top:700px;font-size:190px;color:#0D1B2A">Ruby's<br>got it.</div>
+
+  <div class="kw" id="lw" style="top:640px;font-size:150px"></div>
+  <div class="g chip" id="c0" style="top:1000px"><div class="ic" style="background:#2AA8F2"><i class="ph-fill ph-phone-incoming"></i></div>Ruby · on the line</div>
+  <div class="g chip" id="c1" style="top:1000px"><div class="ic" style="background:#F5A623"><i class="ph-fill ph-calendar-check"></i></div>Tue 9:00am · hot water</div>
+  <div class="g chip" id="c2" style="top:1000px"><div class="ic" style="background:#E0218A;color:#fff"><i class="ph-fill ph-chat-circle-text"></i></div>replied at 7:01am</div>
+  <div class="g chip" id="c3" style="top:1000px"><div class="ic" style="background:#2AA8F2"><i class="ph-fill ph-calendar-dots"></i></div>3 jobs today</div>
+  <div class="g chip" id="c4" style="top:1000px"><div class="ic" style="background:#E3242B;color:#fff"><i class="ph-fill ph-siren"></i></div>T3 · you're alerted</div>
+  <div class="g chip" id="c5" style="top:1000px"><div class="ic" style="background:#F5A623"><i class="ph-fill ph-envelope-simple"></i></div>sent to the customer</div>
+
+  <div class="kw" id="k8" style="top:640px;font-size:150px">you didn't<br>pick up<br><span style="color:#F5A623">once.</span></div>
+  <div class="kw" id="k9" style="top:560px;font-size:170px;color:#0D1B2A">open for<br>business.</div>
+  <img id="logo" src="img/wm_navy.png" style="position:absolute;left:215px;top:1020px;width:650px;visibility:hidden">
+  <div class="kw" id="tag" style="top:1180px;font-size:40px;font-weight:600;letter-spacing:-.01em;text-transform:none;color:#0D1B2A">Stress about work, not bookings.</div>
+</div>
+  <!-- the shutter frame, split along the diagonal -->
+  <div id="shut">
+    <div class="half" id="hA" style="clip-path:polygon(0 0,100% 0,100% 100%)"></div>
+    <div class="half" id="hB" style="clip-path:polygon(0 0,0 100%,100% 100%)"></div>
+    <svg id="crackline" viewBox="0 0 1080 1920"><defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter></defs>
+      <line id="cg" x1="0" y1="0" x2="1080" y2="1920" stroke="#FFD27A" stroke-width="40" filter="url(#glow)" opacity="0"/>
+      <line id="cl" x1="0" y1="0" x2="1080" y2="1920" stroke="#fff" stroke-width="6" opacity="0"/></svg>
+  </div>
+</div>
+<script src="liquid-glass.js"></script>
+<script>
+const D = 2.0, BEAT = 0.838, HB = BEAT / 2, BAR = 3.352;
+// 808 hits (video time) measured from the song (offset 10.16 s)
+const HIT = [2.00, 2.68, 3.10, 3.31, 5.41, 5.56, 5.83, 6.67, 8.76, 8.97, 9.18, 9.40, 9.61, 10.02];
+const END = window.END = 12.1;
+const $ = id => document.getElementById(id);
+const cl = x => Math.max(0, Math.min(1, x)), p = (t, a, d) => cl((t - a) / d);
+const eo = x => 1 - Math.pow(1 - x, 3), eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, eb = x => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const HIDE = ['k1','k2','k3','ph','k4','k5','lw','c0','c1','c2','c3','c4','c5','k8','k9','logo','tag'];
+function on(id, t, a, b, fx = 'slam') {
+  const el = $(id); if (t < a || t >= b) { el.style.visibility = 'hidden'; return 0; }
+  el.style.visibility = 'visible'; const k = p(t, a, fx === 'soft' ? .3 : .13);
+  if (fx === 'slam') { el.style.transform = `scale(${1 + .45 * (1 - eo(k))})`; el.style.filter = `blur(${14 * (1 - k)}px)`; el.style.opacity = 1; }
+  else if (fx === 'up') { el.style.transform = `translateY(${90 * (1 - eb(k))}px)`; el.style.filter = 'none'; el.style.opacity = cl(k * 3); }
+  else if (fx === 'soft') { el.style.transform = `translateY(${20 * (1 - eo(k))}px)`; el.style.filter = 'none'; el.style.opacity = k; }
+  return k;
+}
+function center(el) { el.style.left = ((1080 - el.offsetWidth) / 2) + 'px'; }
+const LIST = ['answered.', 'booked.', 'texted<br>back.', 'in your<br>calendar.', 'emergency<br>flagged.', 'confirmation<br>emailed.'];
+const LT = [5.83, 6.25, 6.67, 7.09, 7.51, 7.93];
+
+window.renderAt = function (t) {
+  HIDE.forEach(id => $(id).style.visibility = 'hidden');
+  // punch + shake on every 808
+  let punch = 0, sh = 0; HIT.forEach(h => { if (t >= h && t < h + .25) { const q = 1 - (t - h) / .25; punch = Math.max(punch, q); sh = Math.max(sh, q); } });
+  $('stage').style.transform = t < D ? 'none' : `scale(${1 + .035 * punch}) translate(${Math.sin(t * 173) * 9 * sh}px,${Math.cos(t * 151) * 9 * sh}px)`;
+
+  // background per beat
+  let bg = '#0D1B2A';
+  if (t >= 2.68 && t < 3.31) bg = '#F5A623';
+  if (t >= 5.41 && t < 5.83) bg = '#fff';
+  if (t >= 9.61) bg = '#fff';
+  $('bg').style.background = bg;
+  const au = (t >= 3.31 && t < 4.52) || (t >= 5.83 && t < 8.76) ? .32 : 0; $('au1').style.opacity = au; $('au2').style.opacity = au;
+
+  on('k1', t, 2.0, 2.68); on('k2', t, 2.68, 3.31);
+  on('k3', t, 3.31, 4.52); if (t >= 3.31 && t < 4.52) { center($('ph')); on('ph', t, 3.47, 4.52, 'up'); const w = Math.sin(t * 60) * 6 * (t < 4.2 ? 1 : 0); $('ph').style.transform += ` rotate(${w * .5}deg)`; }
+  on('k4', t, 4.52, 5.41); on('k5', t, 5.41, 5.83);
+  // rapid list
+  if (t >= LT[0] && t < 8.76) {
+    const i = Math.min(5, LT.filter(x => t >= x).length - 1), w = $('lw'); w.innerHTML = LIST[i]; w.style.fontSize = i === 5 ? '118px' : '150px'; w.style.top = i >= 2 ? '560px' : '640px';
+    on('lw', t, LT[i], 8.76); const c = $('c' + i); center(c); on('c' + i, t, LT[i] + .04, LT[i + 1] ?? 8.76, 'up');
+  }
+  on('k8', t, 8.76, 9.61);
+  on('k9', t, 9.61, END); on('logo', t, 10.02, END); on('tag', t, 10.44, END, 'soft');
+
+  // the shutter: push-in + handheld drift, then the diagonal split on the 808
+  const sA = $('hA'), sB = $('hB'), shut = $('shut');
+  if (t < D + .62) {
+    shut.style.visibility = 'visible';
+    const push = 1 + .06 * eio(p(t, 0, D)), dx = Math.sin(t * 2.1) * 4, dy = Math.cos(t * 1.7) * 5;
+    const L = Math.hypot(1080, 1920), nx = 1920 / L, ny = -1080 / L;           // normal to the diagonal (points up-right)
+    const q = p(t, D - .02, .6), o = 1350 * (q < .35 ? .45 * eo(q / .35) : .45 + .55 * eio((q - .35) / .65));
+    sA.style.transform = `translate(${dx + nx * o}px,${dy + ny * o}px) scale(${push})`;
+    sB.style.transform = `translate(${dx - nx * o}px,${dy - ny * o}px) scale(${push})`;
+    const g = t < D - .22 ? 0 : t < D ? p(t, D - .22, .22) : 1 - p(t, D, .3);  // the crack of light just before it opens
+    $('cg').setAttribute('opacity', g * .9); $('cl').setAttribute('opacity', g); $('cg').setAttribute('stroke-width', 30 + 160 * p(t, D, .3));
+  } else shut.style.visibility = 'hidden';
+};
+(async () => {
+  await document.fonts.load("900 250px 'Inter Tight'"); await document.fonts.load("700 40px 'Inter Tight'"); await document.fonts.load('38px Phosphor-Bold'); await document.fonts.load('38px Phosphor-Fill');
+  await document.fonts.ready; await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => i.onload = i.onerror = r)));
+  const im = new Image(); im.src = 'img/shutter.png'; await im.decode();
+  ['ph', 'c0', 'c1', 'c2', 'c3', 'c4', 'c5'].forEach(id => liquidGlass($(id), { scale: -60, chroma: 4, blur: 6 }));
+  renderAt(0); await new Promise(r => setTimeout(r, 300)); document.body.dataset.ready = '1';
+})();
+</script>
+</body></html>
