@@ -1,0 +1,190 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Admin Copilot kinetic reel (28 Nov). Cut to the owner's own phone recording of kitchen-plate hits (no music):
+     8 clinks, then the plate BREAKS (crack 6.252 s, shards 6.67 s) → the word "admin." cracks and shatters on it.
+     One word per hit, background flips, white main + amber / sky blue / magenta, navy type, Outfit SemiBold lowercase (series kinetic style).
+     Liquid-glass chips (owner's liquid-glass-web skill) over soft colour auras.
+     Facts: Copilot runs the business by voice: quotes, invoices with Stripe pay links, bookings, scheduling, job notes,
+     finding jobs and customers. Nothing reaches a customer until the tradie taps confirm. Deterministic: render.js calls renderAt(t). -->
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&display=block" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#fff}
+#v{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Outfit,sans-serif;font-weight:600;-webkit-font-smoothing:antialiased;color:#0D1B2A;background:#fff}
+.abs{position:absolute}
+#bg{position:absolute;inset:0}
+.aura{position:absolute;border-radius:50%;filter:blur(34px)}
+.word{position:absolute;left:0;width:1080px;top:720px;text-align:center;font-size:220px;letter-spacing:-.045em;line-height:1;white-space:nowrap;visibility:hidden}
+.word .c{display:inline-block}
+.chip{position:absolute;left:0;top:1010px;height:96px;padding:0 36px;border-radius:48px;display:flex;align-items:center;gap:14px;white-space:nowrap;
+  font-size:38px;font-weight:600;letter-spacing:-.015em;isolation:isolate;overflow:hidden;visibility:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.18));
+  box-shadow:0 20px 50px rgba(13,27,42,.14),inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 0 0 1.4px rgba(255,255,255,.6)}
+.chip i{font-size:40px}
+.chip.dk{color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.08));box-shadow:0 20px 50px rgba(0,0,0,.14),inset 0 1.5px 0 rgba(255,255,255,.8),inset 0 0 0 1.4px rgba(255,255,255,.45)}
+#orb{position:absolute;width:240px;height:240px;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,#FFF1CF 0,#FFC65A 30%,#F5A623 58%,#D9820F 100%);
+  box-shadow:0 30px 80px rgba(245,166,35,.45),inset -18px -24px 40px rgba(180,90,0,.25)}
+#shat{position:absolute;left:0;top:620px;width:1080px;height:420px;visibility:hidden}
+#shat .pc{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:250px;letter-spacing:-.045em;line-height:1;color:#0D1B2A}
+#crack{position:absolute;left:0;top:620px;width:1080px;height:420px;visibility:hidden}
+</style></head><body>
+<div id="v">
+  <div id="bg"></div>
+  <div class="aura" id="au1"></div><div class="aura" id="au2"></div>
+  <div id="orb"></div>
+
+  <!-- pre-roll voice pill -->
+  <div class="chip" id="c0"><i class="ph-bold ph-microphone" style="color:#F5A623"></i><span id="c0t"></span></div>
+
+  <div class="word" id="w1">say <span style="color:#F5A623">it.</span></div>
+  <div class="chip" id="c1" style="font-size:34px;height:90px"><i class="ph-bold ph-waveform" style="color:#F5A623"></i><span id="c1t"></span></div>
+
+  <div class="word" id="w2">quoted.</div>
+  <div class="chip" id="c2" style="background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,.5))"><i class="ph-bold ph-file-text"></i>draft ready · tap to send</div>
+
+  <div class="word" id="w3" style="color:#2AA8F2">invoiced.</div>
+  <div class="chip" id="c3"><i class="ph-bold ph-credit-card" style="color:#2AA8F2"></i>stripe pay link added</div>
+
+  <div class="word" id="w4" style="color:#fff">booked.</div>
+  <div class="chip" id="c4" style="background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,.5))"><i class="ph-bold ph-calendar-check"></i>tue 8:00am · patel</div>
+
+  <div class="word" id="w5" style="color:#E0218A"></div>
+  <div class="chip" id="c5"><i class="ph-bold ph-calendar-dots" style="color:#E0218A"></i>3 jobs · wednesday</div>
+
+  <div class="word" id="w6" style="color:#fff">noted.</div>
+  <div class="chip" id="c6" style="background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,.5))"><i class="ph-bold ph-note-pencil"></i>job notes saved</div>
+
+  <div class="word" id="w7" style="color:#F5A623">found.</div>
+  <div class="chip" id="c7"><i class="ph-bold ph-magnifying-glass" style="color:#F5A623"></i>mrs patel · 2 past jobs</div>
+
+  <div class="word" id="w8" style="font-size:180px;top:740px">you <span style="color:#E0218A">confirm.</span></div>
+  <div class="chip" id="c8" style="height:110px;padding:0 44px;font-size:42px;font-weight:700"><i class="ph-bold ph-check-circle" style="color:#E0218A;font-size:46px"></i>confirm</div>
+
+  <!-- the break: "admin." cracks, then shatters -->
+  <div class="word" id="w9" style="font-size:250px;top:705px">admin.</div>
+  <svg id="crack" viewBox="0 0 1080 420"></svg>
+  <div id="shat"></div>
+
+  <!-- end card -->
+  <img class="abs" id="logo" src="img/wm_navy.png" style="left:215px;top:780px;width:650px;visibility:hidden">
+  <div class="chip" id="c10"><i class="ph-bold ph-microphone" style="color:#F5A623"></i>admin copilot</div>
+  <div class="abs" id="tag" style="left:0;right:0;top:1150px;text-align:center;font-size:50px;font-weight:500;letter-spacing:-.02em;visibility:hidden">run your business by voice.</div>
+</div>
+<svg width="0" height="0" style="position:absolute"><filter id="mb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur id="mbg" stdDeviation="0 0"/></filter></svg>
+<script src="liquid-glass.js"></script>
+<script>
+// hit times measured from the recording (s)
+const HIT = [0.650, 2.049, 2.699, 3.349, 3.924, 4.545, 5.137, 5.683], CRACK = 6.252, SHARDS = 6.670, CARD = 6.93;
+const END = window.END = 9.4;
+const $ = id => document.getElementById(id);
+const cl = x => Math.max(0, Math.min(1, x)), p = (t, a, d) => cl((t - a) / d);
+const eo = x => 1 - Math.pow(1 - x, 3), eo5 = x => 1 - Math.pow(1 - x, 5), eb = x => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const AMB = '#F5A623', SKY = '#2AA8F2', MAG = '#E0218A', NAVY = '#0D1B2A';
+// background per beat + aura colours (glass needs something behind it)
+const BG = ['#fff', '#fff', AMB, '#fff', SKY, '#fff', MAG, '#fff', '#fff', '#fff', '#fff'];
+const AU = [[AMB, SKY], [AMB, MAG], ['#fff', MAG], [SKY, AMB], ['#fff', MAG], [MAG, SKY], ['#fff', AMB], [AMB, SKY], [MAG, SKY], [AMB, SKY], [AMB, MAG]];
+const words = ['w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7', 'w8', 'w9'], chips = ['c0', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c10'];
+// "scheduled." as per-letter spans for a stagger drop
+$('w5').innerHTML = 'scheduled.'.split('').map(c => `<span class="c">${c}</span>`).join('');
+
+function centerChip(el, top) { el.style.left = ((1080 - el.offsetWidth) / 2) + 'px'; if (top) el.style.top = top + 'px'; }
+function chipIn(el, t, a, top = 1010) { const k = p(t, a, .3); el.style.visibility = t >= a ? 'visible' : 'hidden'; el.style.top = top + 'px';
+  el.style.transform = `translateY(${60 * (1 - eb(k))}px) scale(${.9 + .1 * eb(k)})`; el.style.opacity = cl(k * 3); }
+function sceneIdx(t) { if (t < HIT[0]) return 0; for (let i = HIT.length - 1; i >= 0; i--) if (t >= HIT[i] && (i === HIT.length - 1 ? t < CRACK : true)) return i + 1; return 0; }
+
+// shatter pieces: wedges from the impact point (slightly left of centre, like a plate hit)
+const IX = 470, IY = 215, NP = 16; let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const pieces = [];
+{
+  const ang = [...Array(NP)].map((_, i) => (i + rnd() * .6) / NP * Math.PI * 2);
+  const edge = a => { const dx = Math.cos(a), dy = Math.sin(a), s = Math.min(Math.abs(560 / (dx || 1e-6)), Math.abs(260 / (dy || 1e-6))); return [IX + dx * s * 1.4, IY + dy * s * 1.4]; };
+  const crackPaths = [];
+  for (let i = 0; i < NP; i++) {
+    const a0 = ang[i], a1 = ang[(i + 1) % NP] + (i === NP - 1 ? Math.PI * 2 : 0), am = (a0 + a1) / 2;
+    const [x0, y0] = edge(a0), [x1, y1] = edge(a1), [xm, ym] = edge(am);
+    const el = document.createElement('div'); el.className = 'pc'; el.textContent = 'admin.';
+    el.style.clipPath = `polygon(${IX}px ${IY}px, ${x0}px ${y0}px, ${xm}px ${ym}px, ${x1}px ${y1}px)`;
+    $('shat').appendChild(el);
+    pieces.push({ el, dx: Math.cos(am), dy: Math.sin(am), sp: 220 + rnd() * 380, rot: (rnd() - .5) * 120, fall: 500 + rnd() * 700 });
+    // jagged crack line along a0
+    let pts = [[IX, IY]], r = 0; while (r < 700) { r += 50 + rnd() * 60; const j = (rnd() - .5) * .25; pts.push([IX + Math.cos(a0 + j) * r, IY + Math.sin(a0 + j) * r]); }
+    crackPaths.push(`<polyline points="${pts.map(q => q.join(',')).join(' ')}" fill="none" stroke="#fff" stroke-width="${6 + rnd() * 4}" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>`);
+  }
+  $('crack').innerHTML = crackPaths.join('');
+}
+
+window.renderAt = function (t) {
+  const s = t >= CARD ? 10 : t >= CRACK ? 9 : sceneIdx(t);
+  $('bg').style.background = BG[s];
+  const [a1, a2] = AU[s]; Object.assign($('au1').style, { background: a1, left: '300px', top: '1000px', width: '260px', height: '110px', opacity: s === 9 ? 0 : (a1 === '#fff' ? .45 : .38) });
+  Object.assign($('au2').style, { background: a2, left: '540px', top: '1010px', width: '250px', height: '100px', opacity: s === 9 ? 0 : .34 });
+  words.forEach(w => $(w).style.visibility = 'hidden'); chips.forEach(c => $(c).style.visibility = 'hidden');
+  ['logo', 'tag'].forEach(id => $(id).style.visibility = 'hidden'); $('shat').style.visibility = 'hidden'; $('crack').style.visibility = 'hidden';
+  $('v').style.transform = 'none';
+
+  // orb: present in the pre-roll and the say-it beat, shrinking away on "quoted."
+  const orbOn = s <= 1, ob = $('orb');
+  ob.style.visibility = orbOn ? 'visible' : 'hidden';
+  if (orbOn) {
+    const pulse = 1 + .04 * Math.sin(t * 9) + (s === 1 ? .12 * (1 - p(t, HIT[0], .25)) : 0);
+    const y = s === 0 ? 640 : 460 - 80 * eo(p(t, HIT[0], .3)), sz = s === 0 ? 1 : .62 + .38 * (1 - eo(p(t, HIT[0], .3)));
+    ob.style.left = (540 - 120) + 'px'; ob.style.top = y + 'px'; ob.style.transform = `scale(${sz * pulse})`;
+  }
+
+  if (s === 0) { // "hey copilot…" types in during the silence before the first hit
+    const txt = 'hey copilot…', n = Math.floor(cl((t - .05) / .5) * txt.length); $('c0t').textContent = txt.slice(0, Math.max(1, n));
+    centerChip($('c0')); chipIn($('c0'), t, 0, 960); $('c0').style.transform = 'none'; $('c0').style.opacity = 1;
+    return;
+  }
+  if (s === 1) { // "say it." slam; then the voice request types across the 1.4 s gap
+    const w = $('w1'), k = p(t, HIT[0], .14); w.style.visibility = 'visible'; w.style.transform = `scale(${1 + .4 * (1 - eo(k))})`; w.style.filter = `blur(${16 * (1 - k)}px)`;
+    const words1 = 'quote mrs patel for a switchboard upgrade'.split(' '), n = Math.ceil(cl((t - (HIT[0] + .32)) / .85) * words1.length);
+    $('c1t').textContent = words1.slice(0, Math.max(1, n)).join(' '); centerChip($('c1')); chipIn($('c1'), t, HIT[0] + .25, 1010);
+    return;
+  }
+  if (s >= 2 && s <= 8) {
+    const a = HIT[s - 1], w = $('w' + s), k = p(t, a, .16), c = $('c' + s);
+    w.style.visibility = 'visible'; w.style.filter = 'none'; w.style.transform = 'none'; w.style.opacity = 1;
+    switch (s) {
+      case 2: w.style.transform = `translateY(${120 * (1 - eo(k))}px)`; w.style.filter = `blur(${12 * (1 - k)}px)`; break;              // slide up + blur
+      case 3: w.style.transform = `scale(${.55 + .45 * eb(p(t, a, .22))})`; break;                                                       // pop from small
+      case 4: { const m = eo5(p(t, a, .18)); w.style.transform = `translateX(${700 * (1 - m)}px)`; $('mbg').setAttribute('stdDeviation', `${40 * (1 - m)} 0`); w.style.filter = 'url(#mb)'; break; } // whip in from right
+      case 5: [...w.children].forEach((ch, i) => { const q = eb(p(t, a + i * .022, .2)); ch.style.transform = `translateY(${-140 * (1 - q)}px)`; ch.style.opacity = cl(q * 2); }); break; // letter drop
+      case 6: w.style.filter = `blur(${26 * (1 - eo(p(t, a, .2)))}px)`; w.style.opacity = cl(p(t, a, .12) * 1.5); break;             // blur in
+      case 7: w.style.transform = `scale(${1 + 1.6 * (1 - eo5(p(t, a, .2)))})`; w.style.opacity = cl(p(t, a, .06) * 2); break;        // zoom down from huge
+      case 8: w.style.transform = `scale(${1 + .3 * (1 - eo(k))})`; w.style.filter = `blur(${12 * (1 - k)}px)`; break;               // slam
+    }
+    centerChip(c); chipIn(c, t, a + .1, 1010);
+    if (s === 8) { const pr = t - (a + .3); const sc = pr < 0 ? 1 : pr < .08 ? 1 - .08 * pr / .08 : 1 - .08 * (1 - eo(p(pr, .08, .15))); c.style.transform = `scale(${sc})`; } // the tap
+    return;
+  }
+  if (s === 9) { // crack, shake, then shatter on the shards
+    if (t < SHARDS) {
+      const w = $('w9'); w.style.visibility = 'visible'; w.style.transform = `scale(${1 + .06 * (1 - eo(p(t, CRACK, .12)))})`;
+      $('crack').style.visibility = 'visible';
+      [...$('crack').children].forEach((pl, i) => pl.setAttribute('stroke-dashoffset', 1 - eo(p(t, CRACK + i * .006, .12))));
+      const sh = 10 * (1 - p(t, CRACK, .35)); $('v').style.transform = `translate(${Math.sin(t * 157) * sh}px,${Math.cos(t * 131) * sh}px)`;
+    } else {
+      $('shat').style.visibility = 'visible'; const k = t - SHARDS;
+      pieces.forEach(pc => { const d = eo(cl(k / .45)) * pc.sp; pc.el.style.transform = `translate(${pc.dx * d}px,${pc.dy * d + pc.fall * k * k * 4}px) rotate(${pc.rot * k * 2}deg)`; pc.el.style.opacity = 1 - cl((k - .22) / .14); });
+    }
+    return;
+  }
+  // end card
+  const lk = p(t, CARD, .2); $('logo').style.visibility = 'visible'; $('logo').style.transform = `scale(${1 + .25 * (1 - eo(lk))})`; $('logo').style.filter = `blur(${10 * (1 - lk)}px)`;
+  centerChip($('c10')); chipIn($('c10'), t, CARD + .3, 960);
+  const tk = p(t, CARD + .6, .3); $('tag').style.visibility = t >= CARD + .6 ? 'visible' : 'hidden'; $('tag').style.opacity = tk; $('tag').style.transform = `translateY(${20 * (1 - eo(tk))}px)`;
+};
+(async () => {
+  await document.fonts.load("600 220px Outfit"); await document.fonts.load("500 50px Outfit"); await document.fonts.load('40px Phosphor-Bold');
+  await document.fonts.ready; await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => i.onload = i.onerror = r)));
+  // glass every chip once at its final size (they never change size; position-only animation)
+  $('c0t').textContent = 'hey copilot…'; $('c1t').textContent = 'quote mrs patel for a switchboard upgrade';
+  ['c0', 'c1'].forEach(c => { const el = $(c); el.style.width = el.offsetWidth + 'px'; });
+  chips.forEach(c => { const el = $(c); el.style.visibility = 'hidden'; liquidGlass(el, { scale: -70, chroma: 5, blur: 5 }); });
+  renderAt(0); await new Promise(r => setTimeout(r, 300)); document.body.dataset.ready = '1';
+})();
+</script>
+</body></html>
