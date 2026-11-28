@@ -1,0 +1,195 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- "Another missed call." motion-graphics half of the anticipation-hook reel (28 Nov).
+     The owner puts a licensed trick-shot clip in front; this file starts WITH a colour-bar swipe so that cut reads as a transition.
+     White + blue #2F6BFF + magenta #E0218A + amber #F5A623, navy type. No ring/notification SFX: music only (trap beat, from its drop at 33.715 s).
+     Every cut sits on the track's beat grid (bar = 3.735 s, beat = 0.934 s). Deterministic: render.js calls renderAt(t). -->
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&display=block" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#fff}
+#v{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'Inter Tight',sans-serif;-webkit-font-smoothing:antialiased;color:#0D1B2A;background:#fff}
+.s{position:absolute;inset:0;visibility:hidden;overflow:hidden}
+.abs{position:absolute}
+.h{white-space:nowrap;font-weight:900;letter-spacing:-.045em;line-height:.9;text-transform:uppercase}
+.w{display:inline-block;will-change:transform,filter,opacity}
+/* phone */
+.phone{position:absolute;left:250px;width:580px;height:1180px;border-radius:84px;background:#0D1B2A;padding:16px;box-shadow:0 40px 90px rgba(13,27,42,.22)}
+.scr{position:relative;width:100%;height:100%;border-radius:70px;background:#F3F5FA;overflow:hidden}
+.notch{position:absolute;left:50%;top:18px;width:150px;height:40px;margin-left:-75px;border-radius:22px;background:#0D1B2A}
+.nt{position:absolute;left:22px;right:22px;height:118px;border-radius:30px;background:#fff;box-shadow:0 8px 24px rgba(13,27,42,.08);display:flex;align-items:center;gap:18px;padding:0 22px}
+.nt .ic{width:64px;height:64px;border-radius:18px;background:#E0218A;display:flex;align-items:center;justify-content:center;color:#fff;font-size:34px;flex:none}
+.nt b{display:block;font-size:25px;font-weight:700;letter-spacing:-.01em}
+.nt span{display:block;font-size:22px;font-weight:500;color:#5B6676;margin-top:3px}
+.nt em{position:absolute;right:24px;top:22px;font-style:normal;font-size:19px;color:#8A93A1;font-weight:500}
+.bub{position:absolute;max-width:400px;padding:22px 26px;border-radius:30px;font-size:25px;font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.bub.c{left:24px;background:#fff;color:#0D1B2A;border-bottom-left-radius:10px;box-shadow:0 6px 18px rgba(13,27,42,.07)}
+.bub.r{right:24px;background:#2F6BFF;color:#fff;border-bottom-right-radius:10px}
+.row{position:absolute;left:80px;width:920px;height:96px;border-radius:20px;display:flex;align-items:center;gap:20px;padding:0 30px;font-size:34px;font-weight:800;letter-spacing:-.02em;text-transform:uppercase;color:#fff;background:#2F6BFF}
+.row i{font-size:38px}
+.row small{margin-left:auto;font-size:24px;font-weight:700;opacity:.7}
+#wipe div{position:absolute;left:-200px;width:1480px;height:900px}
+</style></head><body>
+<div id="v">
+  <!-- S1: ANOTHER MISSED CALL. -> phone with missed calls -->
+  <div class="s" id="s1">
+    <div class="abs h" id="t1" style="left:0;top:0;width:1080px;font-size:168px;transform-origin:0 0">
+      <div><span class="w" id="w1a">Another</span></div>
+      <div style="color:#E0218A"><span class="w" id="w1b">missed call.</span></div>
+    </div>
+    <div class="phone" id="ph1" style="top:2000px"><div class="scr">
+      <div class="notch"></div>
+      <div class="abs" style="left:0;right:0;top:120px;text-align:center;font-size:24px;font-weight:600;color:#5B6676">Saturday 28 November</div>
+      <div class="abs" style="left:0;right:0;top:150px;text-align:center;font-size:150px;font-weight:700;letter-spacing:-.04em">9:41</div>
+      <div class="nt" id="n1" style="top:380px"><div class="ic"><i class="ph-fill ph-phone-x"></i></div><div><b>Missed call</b><span>0412 ••• 381 · on the tools</span></div><em>now</em></div>
+      <div class="nt" id="n2" style="top:512px"><div class="ic"><i class="ph-fill ph-phone-x"></i></div><div><b>Missed call</b><span>0438 ••• 902 · up a ladder</span></div><em>2m</em></div>
+      <div class="nt" id="n3" style="top:644px"><div class="ic"><i class="ph-fill ph-phone-x"></i></div><div><b>Missed call</b><span>0401 ••• 117 · driving</span></div><em>9m</em></div>
+      <div class="abs" id="vm" style="left:22px;right:22px;top:790px;height:86px;border-radius:26px;background:#FDE7F2;color:#B0156A;display:flex;align-items:center;justify-content:center;gap:12px;font-size:25px;font-weight:700"><i class="ph-bold ph-voicemail" style="font-size:30px"></i>3 jobs went to voicemail</div>
+    </div></div>
+  </div>
+
+  <!-- S2: blue, EVERY CALL DESERVES AN ANSWER. -->
+  <div class="s" id="s2" style="background:#2F6BFF;color:#fff">
+    <div class="abs h" id="t2" style="left:80px;top:660px;font-size:150px;transform-origin:0 50%">
+      <div><span class="w" id="w2a">Every call</span></div>
+      <div><span class="w" id="w2b">deserves</span></div>
+      <div style="position:relative"><span class="w" id="w2c">an answer.</span>
+        <div class="abs" id="ul" style="left:4px;top:140px;height:20px;width:0;background:#F5A623;border-radius:4px"></div></div>
+    </div>
+  </div>
+
+  <!-- S3: Ruby answers (call + chat) -->
+  <div class="s" id="s3">
+    <div class="abs h" style="left:80px;top:170px;font-size:120px">
+      <div><span class="w" id="w3a"><span style="color:#2F6BFF">Ruby</span> answers.</span></div>
+    </div>
+    <div class="phone" style="top:520px"><div class="scr">
+      <div class="notch"></div>
+      <div class="abs" style="left:0;right:0;top:86px;height:150px;display:flex;align-items:center;gap:18px;padding:0 30px;border-bottom:2px solid #E4E8F0">
+        <div style="width:84px;height:84px;border-radius:50%;background:#2F6BFF;display:flex;align-items:center;justify-content:center;color:#fff;font-size:36px;font-weight:800">R</div>
+        <div><div style="font-size:29px;font-weight:800;letter-spacing:-.02em">Ruby</div><div style="font-size:21px;font-weight:500;color:#5B6676;margin-top:2px">Answering for Turner Electrical</div></div>
+        <div id="live" style="margin-left:auto;display:flex;align-items:center;gap:8px;font-size:19px;font-weight:700;color:#2F6BFF"><span style="width:12px;height:12px;border-radius:50%;background:#2F6BFF"></span>LIVE</div>
+      </div>
+      <div class="bub c" id="b1" style="top:290px">Hi, my hot water's gone cold. Can someone come out?</div>
+      <div class="bub r" id="b2" style="top:470px">No worries! I've got Tuesday at 8am free. Does that work?</div>
+      <div class="bub c" id="b3" style="top:650px">Perfect, thanks!</div>
+      <div class="abs" id="bk" style="left:24px;right:24px;top:780px;height:150px;border-radius:30px;background:#F5A623;color:#0D1B2A;padding:24px 28px">
+        <div style="display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;letter-spacing:.06em"><i class="ph-bold ph-check-circle" style="font-size:28px"></i>JOB BOOKED</div>
+        <div style="font-size:31px;font-weight:800;margin-top:10px;letter-spacing:-.02em">Tue 8:00am · Hot water</div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- S4: checklist -->
+  <div class="s" id="s4">
+    <div class="abs h" style="left:80px;top:260px;font-size:92px;line-height:1">
+      <div class="w" id="l1">Answer <span style="color:#2F6BFF">every call.</span></div><br>
+      <div class="w" id="l2">Capture <span style="color:#E0218A">the job.</span></div><br>
+      <div class="w" id="l3">Book it <span style="color:#F5A623">in.</span></div>
+    </div>
+    <div class="row" id="r1" style="top:900px"><i class="ph-bold ph-phone-incoming"></i>Call answered<small>01</small></div>
+    <div class="row" id="r2" style="top:1014px"><i class="ph-bold ph-note-pencil"></i>Job details captured<small>02</small></div>
+    <div class="row" id="r3" style="top:1128px"><i class="ph-bold ph-calendar-check"></i>Live slot checked<small>03</small></div>
+    <div class="row" id="r4" style="top:1242px;background:#E0218A"><i class="ph-bold ph-check-circle"></i>Booked · Tue 8am<small>04</small></div>
+    <div class="row" id="r5" style="top:1356px;background:#F5A623;color:#0D1B2A"><i class="ph-bold ph-calendar-plus"></i>In your calendar<small>05</small></div>
+  </div>
+
+  <!-- S5: magenta, STOP LOSING JOBS TO VOICEMAIL. -->
+  <div class="s" id="s5" style="background:#E0218A;color:#fff">
+    <div class="abs h" id="t5" style="left:80px;top:650px;font-size:146px;transform-origin:0 50%">
+      <div><span class="w" id="w5a">Stop losing</span></div>
+      <div><span class="w" id="w5b">jobs to</span></div>
+      <div><span class="w" id="w5c" style="color:#0D1B2A">voicemail.</span></div>
+    </div>
+  </div>
+
+  <!-- S6: logo -->
+  <div class="s" id="s6">
+    <img class="abs" id="logo" src="img/wm_navy.png" style="left:190px;top:830px;width:700px">
+    <div class="abs" id="bar" style="left:190px;top:1000px;width:700px;height:12px;display:flex;border-radius:6px;overflow:hidden">
+      <div style="flex:1;background:#2F6BFF"></div><div style="flex:1;background:#E0218A"></div><div style="flex:1;background:#F5A623"></div>
+    </div>
+    <div class="abs" id="tag" style="left:0;right:0;top:1070px;text-align:center;font-size:46px;font-weight:600;letter-spacing:-.02em">Stress about work, not bookings.</div>
+  </div>
+
+  <!-- opening swipe: three colour bars already covering the frame, sweeping up and out -->
+  <div class="abs" id="wipe" style="inset:0">
+    <div id="wb" style="background:#2F6BFF"></div><div id="wm" style="background:#E0218A"></div><div id="wa" style="background:#F5A623"></div>
+  </div>
+</div>
+<script>
+// beat grid (seconds from the drop)
+const B = 0.9338, H = B / 2, BAR = 3.735;
+const T = { a1: H, a2: B, ph: 2.345, s2: 4.67, ul: 6.085, s3: 2 * BAR, s4: 3 * BAR, s5: 14.765, s5b: 15.47, s5c: 15.94, s6: 5 * BAR - 0.005 };
+const END = window.END = 21.5;
+const $ = id => document.getElementById(id);
+const cl = x => Math.max(0, Math.min(1, x));
+const eo = x => 1 - Math.pow(1 - x, 3), ei = x => x * x * x, eb = x => { const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const p = (t, a, d) => cl((t - a) / d);
+function slam(el, t, a) { // punch-in: scale down + blur clear
+  const k = p(t, a, .16), on = t >= a;
+  el.style.opacity = on ? 1 : 0; el.style.transform = `scale(${1 + .35 * (1 - eo(k))})`; el.style.filter = `blur(${14 * (1 - k)}px)`;
+}
+function pop(el, t, a, dy = 40) { const k = p(t, a, .28); el.style.opacity = t >= a ? cl(k * 3) : 0; el.style.transform = `translateY(${dy * (1 - eb(k))}px) scale(${.92 + .08 * eb(k)})`; }
+function slideL(el, t, a) { const k = p(t, a, .22); el.style.opacity = t >= a ? 1 : 0; el.style.transform = `translateX(${-1100 * (1 - eo(k))}px)`; }
+const scenes = ['s1', 's2', 's3', 's4', 's5', 's6'];
+function show(id) { scenes.forEach(s => $(s).style.visibility = s === id ? 'visible' : 'hidden'); }
+
+window.renderAt = function (t) {
+  // opening swipe (0 → 0.47 s): bars start covering, accelerate upward with a skew
+  const wk = ei(p(t, 0, .5));
+  [['wb', 0], ['wm', 1], ['wa', 2]].forEach(([id, i]) => {
+    const el = $(id), k = cl(wk * (1 + i * .18) - i * .06);
+    el.style.top = (i * 640 - 200) + 'px'; el.style.transform = `translateY(${-2600 * k}px) skewY(-9deg)`;
+    el.style.filter = `blur(${0}px)`;
+  });
+  $('wipe').style.visibility = t < .55 ? 'visible' : 'hidden';
+
+  if (t < T.s2) {
+    show('s1');
+    slam($('w1a'), t, T.a1); slam($('w1b'), t, T.a2);
+    // headline settles to the top as the phone rises
+    const m = eo(p(t, T.ph, .4)), t1 = $('t1');
+    const y0 = 740, y1 = 180, sc = 1 - .38 * m;
+    t1.style.transform = `translate(${80 * m + 80 * (1 - m)}px,${y0 + (y1 - y0) * m}px) scale(${sc})`;
+    $('ph1').style.top = (2000 - 1330 * eo(p(t, T.ph, .45))) + 'px';
+    pop($('n1'), t, T.ph + .35, -30); pop($('n2'), t, T.ph + .35 + H, -30); pop($('n3'), t, T.ph + .35 + B, -30);
+    pop($('vm'), t, T.ph + .35 + B + H, 20);
+  } else if (t < T.s3) {
+    show('s2');
+    slam($('w2a'), t, T.s2); slam($('w2b'), t, T.s2 + H); slam($('w2c'), t, T.s2 + B);
+    $('ul').style.width = (800 * eo(p(t, T.ul, .35))) + 'px';
+    $('t2').style.transform = `scale(${1 + .03 * p(t, T.s2, T.s3 - T.s2)})`;
+  } else if (t < T.s4) {
+    show('s3');
+    slam($('w3a'), t, T.s3);
+    pop($('b1'), t, T.s3 + H); pop($('b2'), t, T.s3 + B + H); pop($('b3'), t, T.s3 + 2 * B + .01 + .19); pop($('bk'), t, T.s3 + 3 * B - .02, 50);
+  } else if (t < T.s5) {
+    show('s4');
+    const q = B / 4;
+    [['l1', 0], ['l2', 1], ['l3', 2]].forEach(([id, i]) => {
+      const el = $(id), a = T.s4 + i * H; slam(el, t, a);
+      const dim = i < 2 && t >= T.s4 + (i + 1) * H; el.style.opacity = t < a ? 0 : (dim ? .28 : 1);
+    });
+    ['r1', 'r2', 'r3', 'r4', 'r5'].forEach((id, i) => slideL($(id), t, T.s4 + 3 * H + i * q));
+  } else if (t < T.s6) {
+    show('s5');
+    slam($('w5a'), t, T.s5); slam($('w5b'), t, T.s5b); slam($('w5c'), t, T.s5c);
+    $('t5').style.transform = `scale(${1 + .04 * p(t, T.s5, T.s6 - T.s5)})`;
+  } else {
+    show('s6');
+    slam($('logo'), t, T.s6);
+    const bk = eo(p(t, T.s6 + .2, .5)); $('bar').style.width = (700 * bk) + 'px';
+    pop($('tag'), t, T.s6 + B, 24);
+  }
+};
+(async () => {
+  await document.fonts.load("900 168px 'Inter Tight'"); await document.fonts.load("600 46px 'Inter Tight'"); await document.fonts.load("500 24px 'Inter Tight'");
+  await document.fonts.load('30px Phosphor-Bold'); await document.fonts.load('30px Phosphor-Fill');
+  await document.fonts.ready; await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => i.onload = i.onerror = r)));
+  renderAt(0); document.body.dataset.ready = '1';
+})();
+</script>
+</body></html>
