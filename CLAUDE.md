@@ -15,7 +15,7 @@ Build to a "$50k ad campaign" standard.
 - **Customer portal**: shows the customer their job status live, under the tradie's logo and branding.
 - **Integrations** (live only): Xero, ServiceM8, Fergus, Stripe.
 - Free to get started, no hidden charges.
-- **The offer (owner confirmed 1 Dec): 14-day free trial, no card needed, $0 setup fee. Highlight all three in every post.**
+- **The offer (owner confirmed 1 Dec): 14-day free trial, no card needed, $0 setup fee, no lock-in (confirmed 2 Dec). Highlight them in every post.**
 - Tagline: **"Stress about work, not bookings."**
 - Demo account in renders: Turner Electrical, Melbourne (fictional).
 - Real UI comes from the `MEGARDX/lazytradie-backend` repo (`dashboard.html`, `public/js/orb.js`).
