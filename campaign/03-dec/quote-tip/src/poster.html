@@ -1,0 +1,59 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Thursday tip poster (3 Dec), tip #4: "Sent a quote? Follow it up." NEW format on purpose (owner): a job sheet on a clipboard over the 26 Oct flat lay,
+     the tip in marker as ✗ DON'T / ✓ DO, and the offer on a yellow sticky note. Single 1080×1350 poster.
+     Honest: LazyTradie does NOT chase quotes automatically, so the sticky note only claims calls + texts answered and jobs booked.
+     Offer (owner confirmed): 14 days free · $0 setup fee · no lock-in · no card needed. -->
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Permanent+Marker&family=Caveat:wght@600;700&family=DM+Mono:wght@500&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0D1B2A}
+#p{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Inter Tight',sans-serif;-webkit-font-smoothing:antialiased;color:#0D1B2A;background:#13233A}
+.abs{position:absolute}
+.mk{font-family:'Permanent Marker',cursive;letter-spacing:.01em}
+.hw{font-family:'Caveat',cursive;font-weight:700}
+#board{left:110px;top:70px;width:860px;height:1210px;border-radius:34px;background:linear-gradient(160deg,#C8925A,#A9733F);transform:rotate(-2deg);box-shadow:0 40px 80px rgba(0,0,0,.45)}
+#paper{left:140px;top:150px;width:800px;height:1100px;background:#FFFEFA;transform:rotate(-2deg);box-shadow:0 6px 16px rgba(0,0,0,.18);
+  background-image:repeating-linear-gradient(180deg,transparent 0 63px,rgba(42,168,242,.18) 63px 65px)}
+#clip{left:400px;top:42px;width:280px;height:120px;border-radius:22px 22px 30px 30px;background:linear-gradient(180deg,#E6E9EE,#9AA3AF);transform:rotate(-2deg);box-shadow:0 10px 20px rgba(0,0,0,.35)}
+#clip:after{content:'';position:absolute;left:100px;top:20px;width:80px;height:30px;border-radius:15px;background:#5B6676}
+.bub{background:#2AA8F2;color:#fff;border-radius:34px;border-bottom-right-radius:10px;padding:24px 28px;font-size:30px;font-weight:600;line-height:1.32}
+#note{left:600px;top:1010px;width:400px;height:300px;background:linear-gradient(180deg,#FFE680,#FFD95A);transform:rotate(5deg);box-shadow:0 22px 40px rgba(0,0,0,.35);padding:28px 30px}
+#note:before{content:'';position:absolute;left:130px;top:-16px;width:140px;height:36px;background:rgba(255,255,255,.55);transform:rotate(-3deg)}
+</style></head><body>
+<div id="p">
+  <img class="abs" src="img/flatlay.jpg" style="left:-135px;top:0;width:1350px;height:1350px;object-fit:cover;filter:brightness(.82)">
+  <div class="abs" id="board"></div>
+  <div class="abs" id="paper">
+    <div class="abs" style="left:56px;top:46px;font-family:'DM Mono',monospace;font-size:20px;letter-spacing:.2em;color:#5B6676">JOB SHEET · TIP #4</div>
+    <img class="abs" src="img/wm_navy.png" style="right:56px;top:38px;height:30px">
+    <div class="abs" style="left:52px;top:96px;font-size:76px;font-weight:800;letter-spacing:-.045em;line-height:1">Sent a quote?</div>
+    <div class="abs mk" style="left:56px;top:180px;font-size:84px;color:#D4870C;transform:rotate(-2deg)">Follow it up.</div>
+
+    <!-- DON'T -->
+    <div class="abs" style="left:56px;top:318px;display:flex;align-items:center;gap:18px">
+      <div class="mk" style="font-size:64px;color:#E3242B;line-height:1">✗</div><div class="mk" style="font-size:44px;color:#E3242B">DON'T</div></div>
+    <div class="abs" style="left:60px;top:392px;width:680px;font-size:38px;font-weight:700;letter-spacing:-.02em">Send it and wait for them to call.</div>
+    <div class="abs hw" style="left:62px;top:446px;width:680px;font-size:36px;color:#5B6676;line-height:1.1">Quiet customers often book whoever chased them.</div>
+
+    <!-- DO -->
+    <div class="abs" style="left:56px;top:540px;display:flex;align-items:center;gap:18px">
+      <div class="mk" style="font-size:64px;color:#2E9E6B;line-height:1">✓</div><div class="mk" style="font-size:44px;color:#2E9E6B">DO</div></div>
+    <div class="abs" style="left:60px;top:614px;width:680px;font-size:38px;font-weight:700;letter-spacing:-.02em">2 days later, text this:</div>
+    <div class="abs bub" style="left:60px;top:676px;width:640px">Hi Sarah, just checking you got the quote for the hot water system. Happy to answer any questions or lock in a time. – Dave</div>
+    <div class="abs hw" style="left:62px;top:880px;font-size:50px;line-height:1.05;color:#0D1B2A;transform:rotate(-1.5deg)">20 seconds.<br>Could win the job. ✍️</div>
+  </div>
+  <div class="abs" id="clip"></div>
+
+  <!-- the offer on a sticky note -->
+  <div class="abs" id="note">
+    <div class="hw" style="font-size:36px;line-height:1.05;color:#5A4300">Calls &amp; texts piling up?</div>
+    <div class="mk" style="font-size:34px;margin-top:6px">Try LazyTradie</div>
+    <div class="hw" style="font-size:33px;line-height:1.18;margin-top:8px;color:#0D1B2A">✓ 14 days FREE<br>✓ $0 setup · no lock-in<br>✓ no card needed</div>
+  </div>
+</div>
+<script>
+(async () => { for (const f of ["800 76px 'Inter Tight'", "84px 'Permanent Marker'", "700 36px Caveat", "20px 'DM Mono'"]) await document.fonts.load(f); await document.fonts.ready;
+  await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => i.onload = i.onerror = r))); document.body.dataset.ready = '1'; })();
+</script>
+</body></html>
