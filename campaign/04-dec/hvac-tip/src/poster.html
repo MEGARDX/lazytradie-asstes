@@ -1,0 +1,47 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- HVAC heatwave tip (4 Dec). New format: an annotated photo, with amber callout rings and numbered labels on the photo (technical-diagram style).
+     Photo: Aussie aircon tech crouched on a hot tin roof at a split-system condenser, checking his phone (Uploads/4 dec/hvac-tech-roof.webp, Gemini sparkle inpainted at 803,1027).
+     Tip: before you drive out, ask for (1) a photo of the unit sticker and (2) the error code. Offer strip: 14 days free · $0 setup · no lock-in · no card. 1080×1350. -->
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=DM+Mono:wght@500&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+#p{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Inter Tight',sans-serif;-webkit-font-smoothing:antialiased;color:#0D1B2A}
+.abs{position:absolute}
+.lab{background:#fff;border-radius:22px;padding:16px 22px 18px;box-shadow:0 16px 34px rgba(13,27,42,.25);display:flex;gap:16px;align-items:flex-start}
+.n{width:54px;height:54px;border-radius:27px;background:#F5A623;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;flex:none}
+.lab b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.15}.lab span{display:block;font-size:22px;font-weight:600;color:#4A5563;margin-top:4px}
+</style></head><body style="margin:0">
+<div id="p">
+  <img class="abs" src="img/photo.png" style="left:0;top:0;width:1080px;height:1350px;object-fit:cover;object-position:50% 100%">
+  <div class="abs" style="left:0;top:0;width:1080px;height:380px;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0))"></div>
+  <div class="abs" style="left:56px;top:56px;font-family:'DM Mono',monospace;font-size:20px;letter-spacing:.2em;color:#0D1B2A;opacity:.75">AIRCON TECH TIP · HEATWAVE EDITION</div>
+  <div class="abs" style="left:52px;top:96px;line-height:.98;letter-spacing:-.045em">
+    <div style="font-size:92px;font-weight:900">38°. Every aircon</div>
+    <div style="font-size:92px;font-weight:900;color:#D9480F">just died.</div>
+  </div>
+  <div class="abs" style="left:48px;top:292px;font-size:30px;font-weight:700;letter-spacing:-.02em;background:#fff;border-radius:30px;padding:12px 24px;box-shadow:0 10px 24px rgba(13,27,42,.15)">Before you drive out, ask for these 2 things:</div>
+
+  <!-- callout rings + leader lines -->
+  <svg class="abs" style="left:0;top:0" width="1080" height="1350">
+    <circle cx="945" cy="752" r="58" fill="none" stroke="#F5A623" stroke-width="7"/>
+    <path d="M 945 694 L 945 540" stroke="#F5A623" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <circle cx="688" cy="782" r="52" fill="none" stroke="#F5A623" stroke-width="7"/>
+    <path d="M 640 806 Q 560 860 470 870" stroke="#F5A623" stroke-width="5" stroke-linecap="round" fill="none"/>
+  </svg>
+  <div class="abs lab" style="left:650px;top:400px;width:400px"><div class="n">1</div><div><b>A photo of the unit sticker</b><span>brand · model · gas type</span></div></div>
+  <div class="abs lab" style="left:40px;top:820px;width:430px"><div class="n">2</div><div><b>The error code</b><span>flashing on the indoor unit or remote</span></div></div>
+
+  <div class="abs" style="left:40px;top:1012px;width:520px;background:rgba(13,27,42,.82);color:#fff;border-radius:22px;padding:18px 24px;font-size:26px;font-weight:600;line-height:1.35">
+    Right part, first trip. And no hour in traffic for a reset they could've done themselves.</div>
+
+  <div class="abs" style="left:0;right:0;bottom:0;height:112px;background:#0D1B2A;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 44px">
+    <img src="img/wm_white.png" style="height:32px">
+    <div style="font-size:28px;font-weight:700;letter-spacing:-.01em"><span style="color:#F5A623">14 days free</span> · $0 setup · no lock-in · no card</div>
+  </div>
+</div>
+<script>
+(async () => { await document.fonts.load("900 92px 'Inter Tight'"); await document.fonts.load("20px 'DM Mono'"); await document.fonts.ready;
+  await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => i.onload = i.onerror = r))); document.body.dataset.ready = '1'; })();
+</script>
+</body></html>
