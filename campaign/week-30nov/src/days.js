@@ -14,7 +14,7 @@ window.DAYS = {
       { pill: 'T1', pc: G, text: 'Tue 8am · power point' }, { pill: 'T1', pc: G, text: 'Tue 1pm · smoke alarm' },
       { pill: 'T1', pc: G, text: 'Wed 9am · ceiling fan' }, { pill: 'T2', pc: A, text: 'Switchboard · you confirm' }] } },
     { n: 2, bg: A, fg: N, h: 'start the week', h2: 'booked.', size: 140 },
-    { n: 3, end: true, line: '$0 setup fee · live in minutes' }] },
+    { n: 3, end: true, line: '14 days free · $0 setup · no lock-in' }] },
 
   tue: { title: 'Tue 1 Dec · summer starts today', song: SOLAR, ss: 10.17, B: .6733, beats: [
     { n: 1, bg: W, fg: N, h: '1 december.', size: 150 },
