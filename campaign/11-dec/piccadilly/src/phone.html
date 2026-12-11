@@ -1,0 +1,77 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- 11 Dec UK launch: Piccadilly billboard. Detailed phone mockup with the real LazyTradie app home screen (UK copy: Morning, £),
+     rendered transparent and composited onto the generated billboard photo by comp.py (replaces the flat AI phone). -->
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&display=block" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:transparent}
+#stage{width:640px;height:1060px;display:flex;align-items:center;justify-content:center;perspective:2200px}
+#ph{position:relative;width:440px;height:900px;transform:rotateY(14deg);transform-style:preserve-3d}
+.frame{position:absolute;inset:0;border-radius:72px;
+  background:linear-gradient(100deg,#6c6f74 0%,#2b2d31 6%,#1b1c1f 45%,#3a3c40 92%,#8a8d92 100%);
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28),inset 0 2px 1px rgba(255,255,255,.35)}
+.side{position:absolute;left:-1px;top:40px;width:16px;height:820px;border-radius:8px;transform-origin:left center;transform:rotateY(-90deg);
+  background:linear-gradient(90deg,#4a4c50,#8d9095 50%,#3c3e42)}
+.btn{position:absolute;background:linear-gradient(90deg,#2a2c30,#7d8085 60%,#3a3c40);border-radius:3px}
+.screen{position:absolute;inset:13px;border-radius:60px;overflow:hidden;background:#F4F6FA;font-family:'Inter Tight',sans-serif;color:#0D1B2A;-webkit-font-smoothing:antialiased}
+.island{position:absolute;left:50%;top:18px;width:124px;height:36px;margin-left:-62px;border-radius:18px;background:#000}
+.sb{position:absolute;top:22px;left:44px;right:40px;display:flex;justify-content:space-between;font-weight:700;font-size:17px}
+.glare{position:absolute;inset:13px;border-radius:60px;pointer-events:none;
+  background:linear-gradient(118deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.10) 26%,rgba(255,255,255,0) 27%,rgba(255,255,255,0) 70%,rgba(255,255,255,.07) 100%)}
+.card{background:#fff;border-radius:20px;box-shadow:0 1px 0 rgba(13,27,42,.06),0 0 0 1px rgba(13,27,42,.07)}
+.row{display:flex;gap:18px;padding:13px 18px;font-size:16px;font-weight:600;border-top:1px solid #eef0f4}
+.row:first-child{border-top:0}
+.row b{width:48px;font-weight:700}
+</style></head><body>
+<div id="stage"><div id="ph">
+  <div class="side"></div>
+  <div class="btn" style="left:-5px;top:170px;width:6px;height:34px"></div>
+  <div class="btn" style="left:-5px;top:230px;width:6px;height:62px"></div>
+  <div class="btn" style="left:-5px;top:305px;width:6px;height:62px"></div>
+  <div class="btn" style="right:-5px;top:260px;width:6px;height:96px"></div>
+  <div class="frame"></div>
+  <div class="screen">
+    <div class="sb"><span>9:41</span><span style="display:flex;gap:7px;align-items:center"><i class="ph-fill ph-cell-signal-full"></i><i class="ph-fill ph-wifi-high"></i><span style="width:28px;height:13px;border-radius:4px;border:1.5px solid #0D1B2A;padding:1.5px;display:inline-block"><span style="display:block;height:100%;width:80%;background:#0D1B2A;border-radius:2px"></span></span></span></div>
+    <div class="island"></div>
+    <div style="position:absolute;left:26px;right:26px;top:84px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <img src="img/wm_navy.png" style="height:24px">
+        <div style="width:40px;height:40px;border-radius:20px;background:#F5A623;color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center">G</div>
+      </div>
+      <div style="margin-top:18px;font-size:15px;font-weight:600;color:#6b7686">Thursday 11 December</div>
+      <div style="font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1.1">Morning, <span style="color:#E8951A">Gemma</span></div>
+      <div style="margin-top:18px;background:#0D1B2A;color:#fff;border-radius:22px;padding:18px 18px 16px">
+        <div style="color:#F5A623;font-weight:700;font-size:15px">Up next · 7:30 am</div>
+        <div style="font-size:22px;font-weight:800;margin-top:3px;letter-spacing:-.01em">Boiler service · Mia R.</div>
+        <div style="font-size:14px;color:#aeb8c6;margin-top:2px">Leave by 7:05 am</div>
+        <div style="display:flex;gap:10px;margin-top:14px">
+          <div style="flex:1;height:44px;border-radius:12px;background:#24344A;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px">Call</div>
+          <div style="flex:1;height:44px;border-radius:12px;background:#F5A623;color:#0D1B2A;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px">Navigate</div>
+        </div>
+      </div>
+      <div style="margin:20px 0 10px;font-size:19px;font-weight:800">Today</div>
+      <div class="card">
+        <div class="row"><b>7:30</b>Boiler service · Mia R.</div>
+        <div class="row"><b>9:30</b>Leaking tap · Tom B.</div>
+        <div class="row"><b>12:00</b>Bathroom quote · Priya S.</div>
+      </div>
+      <div style="margin:20px 0 10px;font-size:19px;font-weight:800">Money</div>
+      <div style="display:flex;gap:12px">
+        <div class="card" style="flex:1;padding:14px 16px"><div style="font-size:26px;font-weight:800;color:#1F9D5B;letter-spacing:-.02em">£8,420</div><div style="font-size:13px;color:#6b7686;font-weight:600">paid this month</div></div>
+        <div class="card" style="flex:1;padding:14px 16px"><div style="font-size:26px;font-weight:800;letter-spacing:-.02em">£1,240</div><div style="font-size:13px;color:#6b7686;font-weight:600">to come in</div></div>
+      </div>
+    </div>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:92px;background:#fff;border-top:1px solid #e6e9ef;display:flex;justify-content:space-around;padding-top:14px;font-size:12px;font-weight:700;color:#8a94a3">
+      <div style="text-align:center;color:#E8951A"><i class="ph-fill ph-house" style="font-size:26px"></i><div>Home</div></div>
+      <div style="text-align:center"><i class="ph-fill ph-briefcase" style="font-size:26px"></i><div>Jobs</div></div>
+      <div style="text-align:center"><i class="ph-fill ph-calendar-blank" style="font-size:26px"></i><div>Calendar</div></div>
+      <div style="text-align:center"><i class="ph-fill ph-wallet" style="font-size:26px"></i><div>Money</div></div>
+    </div>
+    <div style="position:absolute;bottom:10px;left:50%;width:150px;height:5px;margin-left:-75px;border-radius:3px;background:#0D1B2A"></div>
+  </div>
+  <div class="glare"></div>
+</div></div>
+<script>document.fonts.ready.then(()=>{document.body.dataset.ready='1'})</script>
+</body></html>

@@ -39,6 +39,10 @@ Reference photo: `26 oct/Cover hero.jpg`. Attach it as the reference image and p
 > 23-year-old Australian model and influencer, sun-kissed glowing skin, a few soft freckles across her nose,
 > sleek straight honey-blonde hair worn long and glossy, natural dewy makeup, glossy nude lips, fine gold hoop earrings
 
+**UK face "Gemma" (from 11 Dec, UK launch):** 24-year-old Londoner, fair porcelain skin, faint freckles, light green-hazel eyes,
+sleek straight icy-blonde hair with a darker root, thin gold hoops. UK copy: £, "Morning", van, high-vis yellow.
+References and UK uploads are in `Uploads/uk/`. The Piccadilly billboard is in `campaign/11-dec/piccadilly/`, with the real app phone composited in code.
+
 Avoid poses that read as a phone ad (holding the phone up to camera). Show trade gear or real actions instead.
 
 ## Liquid glass
