@@ -1,8 +1,9 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
-<!-- UK AI Receptionist call demo (13 Dec), 1080×1920 at 30 fps. White theme, liquid-glass widgets (owner's skill).
+<!-- UK AI Receptionist call demo (13 Dec), 30 fps. reel.html = 1080×1920, reel.html?f=sq = 1080×1080. White theme, liquid-glass widgets (owner's skill).
      The owner's voice demo (Gemma = AI, Clive = caller) drives everything: chat bubbles pop in line by line and each word lights up as it is spoken
      (timings in data.js from prep.py). The live job card fills in as details are said. Voice only, no music or SFX.
+     The AI orb is the real app orb (orb.js, manual mode, navy theme = clean glow on white, rendered at 2× and scaled down): it speaks, listens and thinks with the call, and its frame is copied into the chat avatars.
      renderAt(t) is deterministic; render.js screenshots every frame. -->
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@500&display=block" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
@@ -19,12 +20,16 @@ body{margin:0;background:#F6F4EF}
 .gl{position:absolute;isolation:isolate;overflow:hidden;
   background:linear-gradient(180deg,rgba(255,255,255,.66),rgba(255,255,255,.30));
   box-shadow:0 26px 56px -18px rgba(13,27,42,.22),inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 0 0 1.3px rgba(255,255,255,.75)}
-.orb{border-radius:50%;background:radial-gradient(circle at 36% 30%,#fff 0 6%,rgba(255,255,255,0) 26%),radial-gradient(circle at 72% 74%,rgba(79,184,255,.85) 0%,rgba(79,184,255,0) 46%),radial-gradient(circle at 45% 42%,#FFD58A 0%,#F5A623 55%,#E3801C 100%);
-  box-shadow:0 0 30px 6px rgba(245,166,35,.35),inset -6px -9px 18px rgba(190,90,10,.3)}
+.oh{position:absolute;width:0;height:0;z-index:5}
+.oh canvas{position:absolute;left:0;top:0;transform:translate(-50%,-50%) scale(.5)}
 /* header */
 #hdr{left:60px;top:236px;width:960px;height:270px;border-radius:46px}
-#hdr .orb{position:absolute;left:36px;top:36px;width:116px;height:116px}
-.ring{position:absolute;border-radius:50%;border:2px solid rgba(245,166,35,.55)}
+#hname{left:182px;top:40px;display:flex;align-items:center;gap:14px}
+#hname b{font-size:48px;font-weight:800;letter-spacing:-.035em}
+#hco{left:184px;top:104px;font-size:25px;font-weight:600;color:rgba(13,27,42,.6)}
+#state{left:184px;top:142px;font-size:21px;font-weight:700;display:flex;align-items:center;gap:9px}
+#hlive{right:36px;top:42px;display:flex;align-items:center;gap:12px}
+#timer{font-family:'DM Mono',monospace;font-size:26px;color:rgba(13,27,42,.7)}
 #wave{position:absolute;left:36px;right:36px;bottom:30px;height:76px;display:flex;align-items:center;justify-content:space-between}
 #wave i{display:block;width:10px;border-radius:5px;background:#D9D6CF}
 /* chat */
@@ -34,24 +39,65 @@ body{margin:0;background:#F6F4EF}
 .who{font-size:16px;color:rgba(13,27,42,.5);margin-bottom:12px}
 .bub{position:relative;width:fit-content;max-width:700px;padding:26px 32px 28px;font-size:36px;font-weight:600;line-height:1.28;letter-spacing:-.015em}
 .row.g .who{margin-left:150px}.row.g .bub{margin-left:150px;border-radius:38px 38px 38px 12px}
-.row.g .av{position:absolute;left:62px;bottom:4px;width:68px;height:68px}
+.row.g .av{position:absolute;left:58px;bottom:0;width:76px;height:76px}
 .row.c .who{text-align:right;margin-right:150px}.row.c .bub{margin-left:auto;margin-right:150px;border-radius:38px 38px 12px 38px;color:#fff;
   background:linear-gradient(180deg,rgba(13,27,42,.86),rgba(13,27,42,.74));box-shadow:0 26px 56px -18px rgba(13,27,42,.4),inset 0 1.5px 0 rgba(255,255,255,.28),inset 0 0 0 1.3px rgba(255,255,255,.14)}
 .row.c .av{position:absolute;right:62px;bottom:4px;width:68px;height:68px;border-radius:34px;background:#0D1B2A;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800}
 .bub span{opacity:.2}
 /* job card */
 #job{left:60px;top:1452px;width:960px;height:392px;border-radius:46px;padding:30px 40px}
+#jhead{display:flex;align-items:center;gap:16px;height:72px;margin-bottom:12px}
+#jhead b{font-size:32px;font-weight:800;letter-spacing:-.03em}
 .ic{width:56px;height:56px;border-radius:28px;display:flex;align-items:center;justify-content:center;font-size:29px;color:#fff;flex:none}
 .jr{position:relative;height:56px;display:flex;align-items:center;border-top:1px solid rgba(13,27,42,.08)}
-.jl{width:220px;font-size:17px;color:rgba(13,27,42,.5)}
-.jv{font-size:29px;font-weight:700;letter-spacing:-.015em;display:flex;align-items:center;gap:12px}
+.jl{width:220px;font-size:17px;color:rgba(13,27,42,.5);flex:none}
+.jv{font-size:29px;font-weight:700;letter-spacing:-.015em;display:flex;align-items:center;gap:12px;white-space:nowrap}
 .ph{position:absolute;left:220px;top:18px;width:300px;height:20px;border-radius:10px;background:linear-gradient(90deg,rgba(13,27,42,.06),rgba(13,27,42,.12),rgba(13,27,42,.06));background-size:600px 20px}
 .ok{position:absolute;right:0;top:12px;width:32px;height:32px;border-radius:16px;background:#1FA463;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px}
-.pill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:20px;font-size:19px;font-weight:700}
+.pill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:20px;font-size:19px;font-weight:700;white-space:nowrap}
+#slotp{height:34px;font-size:17px}
 /* end */
 #end{position:absolute;inset:0}
-.chip{top:1290px;height:78px;border-radius:39px;display:flex;align-items:center;gap:14px;padding:0 28px 0 11px;white-space:nowrap;font-size:28px;font-weight:700;letter-spacing:-.01em}
+#eh{left:0;right:0;top:560px;text-align:center;line-height:.95}
+#eh b{display:block;font-size:140px;font-weight:900;letter-spacing:-.05em;word-spacing:.1em}
+#eh .serif{font-size:118px;color:#E8901A;margin-top:10px}
+#es{left:0;right:0;top:900px;text-align:center;font-size:36px;font-weight:600;line-height:1.4;letter-spacing:-.02em;color:rgba(13,27,42,.72)}
+.chip{height:78px;border-radius:39px;display:flex;align-items:center;gap:14px;padding:0 28px 0 11px;white-space:nowrap;font-size:28px;font-weight:700;letter-spacing:-.01em}
 .chip .ic{width:58px;height:58px;font-size:29px}
+#eu{left:0;right:0;top:1360px;display:flex;justify-content:center;align-items:center;gap:16px;font-size:28px;font-weight:700;letter-spacing:-.01em}
+#elogo{left:360px;top:1560px;width:360px}
+
+/* ---------- 1:1 ---------- */
+.sq #p{height:1080px}
+.sq #logo{left:430px!important;top:30px!important;width:220px!important}
+.sq #kick{display:none}
+.sq #hdr{left:40px;top:96px;width:1000px;height:168px;border-radius:40px}
+.sq #hname{left:168px;top:26px}.sq #hname b{font-size:40px}
+.sq #hco{left:170px;top:80px;font-size:22px}
+.sq #state{left:170px;top:116px;font-size:19px}
+.sq #hlive{right:30px;top:24px}.sq #timer{font-size:22px}
+.sq #wave{left:540px;right:34px;bottom:22px;height:66px}
+.sq #wave i{width:8px}
+.sq #chat{top:290px;height:470px}
+.sq .bub{font-size:30px;max-width:640px;padding:20px 26px 22px}
+.sq .who{font-size:14px;margin-bottom:9px}
+.sq .row.g .who,.sq .row.g .bub{margin-left:118px}
+.sq .row.g .av{left:40px;width:62px;height:62px}
+.sq .row.c .who,.sq .row.c .bub{margin-right:118px}
+.sq .row.c .av{right:44px;width:56px;height:56px;font-size:24px}
+.sq #job{left:40px;top:788px;width:1000px;height:256px;border-radius:40px;padding:20px 34px}
+.sq #jhead{height:50px;margin-bottom:8px;gap:14px}.sq #jhead b{font-size:28px}.sq #jhead .ic{width:46px;height:46px;font-size:24px}
+.sq #rows{display:grid;grid-template-columns:1fr 1.18fr;column-gap:44px}
+.sq .jr{height:54px}.sq .jl{width:118px;font-size:14px}.sq .jv{font-size:23px;gap:9px}
+.sq .ph{left:118px;width:200px;top:18px;height:18px}
+.sq .ok{width:28px;height:28px;font-size:16px;top:13px}
+.sq #slotp{height:28px;font-size:14px;padding:0 11px}
+.sq #jstat{height:34px;font-size:16px}
+.sq #eh{top:318px}.sq #eh b{font-size:112px}.sq #eh .serif{font-size:92px;margin-top:6px}
+.sq #es{top:556px;font-size:29px}
+.sq .chip{height:66px;border-radius:33px;font-size:24px;gap:11px;padding:0 22px 0 9px}.sq .chip .ic{width:50px;height:50px;font-size:25px}
+.sq #eu{top:830px;font-size:24px}
+.sq #elogo{left:430px;top:930px;width:220px}
 </style></head><body>
 <div id="p">
   <div class="aura" id="a1" style="width:760px;height:640px;background:rgba(245,166,35,.34)"></div>
@@ -64,128 +110,149 @@ body{margin:0;background:#F6F4EF}
     <div id="kick" class="abs mono" style="left:0;right:0;top:178px;text-align:center;font-size:17px;color:rgba(13,27,42,.55)">Live call &nbsp;·&nbsp; AI receptionist &nbsp;·&nbsp; UK</div>
 
     <div class="gl" id="hdr" data-lg>
-      <div class="ring" id="r1"></div><div class="ring" id="r2"></div>
-      <div class="orb"></div>
-      <div class="abs" style="left:182px;top:40px;display:flex;align-items:center;gap:14px">
-        <div style="font-size:48px;font-weight:800;letter-spacing:-.035em">Gemma</div>
-        <div class="pill" style="background:rgba(245,166,35,.18);color:#B86A08;height:36px;font-size:17px">AI Receptionist</div>
-      </div>
-      <div class="abs" style="left:184px;top:104px;font-size:25px;font-weight:600;color:rgba(13,27,42,.6)">Harrison Plumbing &amp; Heating</div>
-      <div class="abs" id="state" style="left:184px;top:142px;font-size:21px;font-weight:700;display:flex;align-items:center;gap:9px"><i id="sdot" style="display:block;width:11px;height:11px;border-radius:6px"></i><span id="stxt"></span></div>
-      <div class="abs" style="right:36px;top:42px;display:flex;align-items:center;gap:12px">
+      <div class="abs" id="hname"><b>Gemma</b><div class="pill" style="background:rgba(245,166,35,.18);color:#B86A08;height:34px;font-size:16px">AI Receptionist</div></div>
+      <div class="abs" id="hco">Harrison Plumbing &amp; Heating</div>
+      <div class="abs" id="state"><i id="sdot" style="display:block;width:11px;height:11px;border-radius:6px"></i><span id="stxt"></span></div>
+      <div class="abs" id="hlive">
         <div class="pill" style="background:rgba(229,57,53,.12);color:#D7312D"><i id="live" style="display:block;width:11px;height:11px;border-radius:6px;background:#E53935"></i>LIVE</div>
-        <div id="timer" style="font-family:'DM Mono',monospace;font-size:26px;color:rgba(13,27,42,.7)">00:00</div>
+        <div id="timer">00:00</div>
       </div>
       <div id="wave"></div>
     </div>
+    <div class="oh" id="orbHost"></div>
 
     <div id="chat"><div id="col"></div></div>
 
     <div class="gl" id="job" data-lg>
-      <div style="display:flex;align-items:center;gap:16px;height:72px;margin-bottom:12px">
+      <div id="jhead">
         <div class="ic" style="background:#F5A623"><i class="ph-fill ph-wrench"></i></div>
-        <div style="font-size:32px;font-weight:800;letter-spacing:-.03em">New job</div>
+        <b>New job</b>
         <div id="jstat" class="pill" style="margin-left:auto"></div>
       </div>
-      <div class="jr" id="j0"><div class="jl mono">Issue</div><div class="ph"></div><div class="jv">No hot water</div><div class="ok"><i class="ph-bold ph-check"></i></div></div>
-      <div class="jr" id="j1"><div class="jl mono">Boiler</div><div class="ph"></div><div class="jv">Combi</div><div class="ok"><i class="ph-bold ph-check"></i></div></div>
-      <div class="jr" id="j2"><div class="jl mono">Fault</div><div class="ph"></div><div class="jv">F28 <span id="ign" style="color:rgba(13,27,42,.55);font-weight:600">· Ignition fault</span></div><div class="ok"><i class="ph-bold ph-check"></i></div></div>
-      <div class="jr" id="j3"><div class="jl mono">Slot</div><div class="ph"></div><div class="jv">Tomorrow · 8–10 am <span id="slotp" class="pill"></span></div><div class="ok"><i class="ph-bold ph-check"></i></div></div>
-      <div class="jr" id="j4"><div class="jl mono">Postcode</div><div class="ph"></div><div class="jv" style="color:rgba(13,27,42,.55);font-weight:600">Asking<span id="pdots"></span></div></div>
+      <div id="rows">
+        <div class="jr" id="j0"><div class="jl mono">Issue</div><div class="ph"></div><div class="jv">No hot water</div><div class="ok"><i class="ph-bold ph-check"></i></div></div>
+        <div class="jr" id="j1"><div class="jl mono">Boiler</div><div class="ph"></div><div class="jv">Combi</div><div class="ok"><i class="ph-bold ph-check"></i></div></div>
+        <div class="jr" id="j2"><div class="jl mono">Fault</div><div class="ph"></div><div class="jv">F28 <span id="ign" style="color:rgba(13,27,42,.55);font-weight:600">· Ignition fault</span></div><div class="ok"><i class="ph-bold ph-check"></i></div></div>
+        <div class="jr" id="j3"><div class="jl mono">Slot</div><div class="ph"></div><div class="jv">Tomorrow · 8–10 am <span id="slotp" class="pill"></span></div><div class="ok"><i class="ph-bold ph-check"></i></div></div>
+        <div class="jr" id="j4"><div class="jl mono">Postcode</div><div class="ph"></div><div class="jv" style="color:rgba(13,27,42,.55);font-weight:600">Asking<span id="pdots"></span></div></div>
+      </div>
     </div>
   </div>
 
   <div id="end">
-    <img id="elogo" class="abs" src="img/logo_xmas.png" style="left:330px;top:300px;width:420px">
-    <div id="eh" class="abs" style="left:0;right:0;top:520px;text-align:center;line-height:.95">
-      <div style="font-size:140px;font-weight:900;letter-spacing:-.05em;word-spacing:.1em">Meet Gemma.</div>
-      <div class="serif" style="font-size:118px;color:#E8901A;margin-top:10px">Your AI receptionist.</div>
-    </div>
-    <div id="es" class="abs" style="left:0;right:0;top:880px;text-align:center;font-size:36px;font-weight:600;line-height:1.4;letter-spacing:-.02em;color:rgba(13,27,42,.72)">Answers when you can't. Books the job.<br>Texts you the summary.</div>
+    <div class="oh" id="eorbHost"></div>
+    <div id="eh" class="abs"><b>Meet Gemma.</b><div class="serif">Your AI receptionist.</div></div>
+    <div id="es" class="abs">Answers when you can't. Books the job.<br>Texts you the summary.</div>
     <div class="gl chip" id="c1" data-lg><div class="ic" style="background:#F5A623"><i class="ph-fill ph-gift"></i></div>14 days free</div>
     <div class="gl chip" id="c2" data-lg><div class="ic" style="background:#E0218A"><i class="ph-fill ph-credit-card"></i></div>No card</div>
     <div class="gl chip" id="c3" data-lg><div class="ic" style="background:#2AA8F2"><i class="ph-bold ph-currency-gbp"></i></div>£0 setup</div>
     <div class="gl chip" id="c4" data-lg><div class="ic" style="background:#1FA463"><i class="ph-fill ph-lock-simple-open"></i></div>No lock-in</div>
-    <div id="eu" class="abs" style="left:0;right:0;top:1560px;display:flex;justify-content:center;align-items:center;gap:16px;font-size:28px;font-weight:700;letter-spacing:-.01em">
+    <div id="eu" class="abs">
       <svg viewBox="0 0 60 30" width="56" height="28" style="border-radius:6px;display:block"><clipPath id="s"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#s)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>
       Coming soon to the UK <span style="color:#E8901A">· lazytradie.co.uk</span>
     </div>
+    <img id="elogo" class="abs" src="img/logo_xmas.png">
   </div>
 </div>
 <script src="data.js"></script>
 <script src="liquid-glass.js"></script>
+<script src="orb.js"></script>
 <script>
-const $ = id => document.getElementById(id), D = window.D, L = D.lines, END = 41.0; window.END = END;
+const SQ = new URLSearchParams(location.search).get('f') === 'sq'; if (SQ) document.body.classList.add('sq');
+// per-format layout numbers the CSS can't hold
+const LY = SQ ? { chatH: 470, orb: [124, 180, 92], eorb: [540, 186, 150], chipsTop: 690, chipGap: 14, NB: 34, wtail: .05 }
+              : { chatH: 880, orb: [154, 330, 116], eorb: [540, 380, 220], chipsTop: 1080, chipGap: 16, NB: 48, wtail: .045 };
+const $ = id => document.getElementById(id), D = window.D, L = D.lines, END = 41.0; window.END = END; window.W = 1080; window.H = SQ ? 1080 : 1920;
 const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ease = x => 1 - Math.pow(1 - cl(x), 3), back = x => { x = cl(x); const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
 const env = t => { const i = t * 100, a = Math.floor(i); if (a < 0 || a + 1 >= D.env.length) return 0; return D.env[a] + (D.env[a + 1] - D.env[a]) * (i - a); };
 const speaker = t => { for (const l of L) if (t >= l.t0 - .05 && t <= l.t1 + .12) return l.who; return null; };
 const wordT = (li, w) => L[li].words.find(x => x.w.replace(/[^\w]/g, '').toLowerCase() === w);
-// job-card triggers, tied to the spoken words
 const TR = { issue: wordT(1, 'water').t1, combi: wordT(3, 'combi').t1, f28: wordT(3, 'f28').t1, ign: wordT(4, 'fault').t1, offer: wordT(4, 'ten').t1, booked: wordT(5, 'perfect').t0 + .25, post: wordT(6, 'postcode').t0 };
 const EC = 36.35; // end card starts
-const NB = 48, BAR = [];
+const BAR = []; let orb, eorb, orbT = 0, eorbT = 0;
 
 function build() {
-  const w = $('wave'); for (let i = 0; i < NB; i++) { const b = document.createElement('i'); w.appendChild(b); BAR.push(b); }
-  const col = $('col'); let y = 0;
+  const w = $('wave'); for (let i = 0; i < LY.NB; i++) { const b = document.createElement('i'); w.appendChild(b); BAR.push(b); }
+  const col = $('col');
   L.forEach((l, i) => {
     const r = document.createElement('div'); r.className = 'row ' + l.who; r.id = 'b' + i;
-    r.innerHTML = `<div class="who mono">${l.who === 'g' ? 'Gemma · AI' : 'Clive · Caller'}</div><div class="bub ${l.who === 'g' ? 'gl' : ''}" ${l.who === 'g' ? 'data-lg' : 'data-lgc'}>${l.words.map(x => `<span>${x.w}</span>`).join(' ')}</div>` + (l.who === 'g' ? '<div class="orb av"></div>' : '<div class="av">C</div>');
+    r.innerHTML = `<div class="who mono">${l.who === 'g' ? 'Gemma · AI' : 'Clive · Caller'}</div><div class="bub ${l.who === 'g' ? 'gl' : ''}" ${l.who === 'g' ? 'data-lg' : 'data-lgc'}>${l.words.map(x => `<span>${x.w}</span>`).join(' ')}</div>` + (l.who === 'g' ? '<canvas class="av" width="152" height="152"></canvas>' : '<div class="av">C</div>');
     col.appendChild(r);
   });
-  [...col.children].forEach(r => { r.style.top = y + 'px'; r._y = y; r._h = r.offsetHeight; y += r.offsetHeight + 34; const b = r.querySelector('.bub'); if (b.scrollWidth) b.style.width = Math.ceil(b.getBoundingClientRect().width) + 'px'; });
-  const cs = ['c1', 'c2', 'c3', 'c4'].map($), gap = 16, tot = cs.reduce((a, c) => a + c.offsetWidth, 0) + gap * 3;
+  let y = 0; [...col.children].forEach(r => { r.style.top = y + 'px'; r._y = y; r._h = r.offsetHeight; y += r.offsetHeight + (SQ ? 24 : 34); });
+  const cs = ['c1', 'c2', 'c3', 'c4'].map($), gap = LY.chipGap, tot = cs.reduce((a, c) => a + c.offsetWidth, 0) + gap * 3;
+  cs.forEach(c => c.style.top = LY.chipsTop + 'px');
   if (tot < 1000) { let x = (1080 - tot) / 2; cs.forEach(c => { c.style.left = x + 'px'; x += c.offsetWidth + gap; }); }
-  else { // 2×2
-    const w2 = (a, b) => a.offsetWidth + gap + b.offsetWidth; let x = (1080 - w2(cs[0], cs[1])) / 2; cs[0].style.left = x + 'px'; cs[1].style.left = x + cs[0].offsetWidth + gap + 'px';
-    x = (1080 - w2(cs[2], cs[3])) / 2; cs[2].style.left = x + 'px'; cs[3].style.left = x + cs[2].offsetWidth + gap + 'px'; cs[2].style.top = cs[3].style.top = 1290 + 78 + 18 + 'px'; }
+  else { const w2 = (a, b) => a.offsetWidth + gap + b.offsetWidth; let x = (1080 - w2(cs[0], cs[1])) / 2; cs[0].style.left = x + 'px'; cs[1].style.left = x + cs[0].offsetWidth + gap + 'px';
+    x = (1080 - w2(cs[2], cs[3])) / 2; cs[2].style.left = x + 'px'; cs[3].style.left = x + cs[2].offsetWidth + gap + 'px'; cs[2].style.top = cs[3].style.top = LY.chipsTop + cs[0].offsetHeight + gap + 'px'; }
   document.querySelectorAll('[data-lg]').forEach(g => liquidGlass(g, { scale: g.classList.contains('bub') || g.classList.contains('chip') ? -70 : -90, chroma: 4, blur: 7 }));
   document.querySelectorAll('[data-lgc]').forEach(g => liquidGlass(g, { scale: -60, chroma: 3, blur: 6 }));
+  // the real app orb (manual stepping so every frame is deterministic)
+  const place = (h, [x, y]) => { h.style.left = x + 'px'; h.style.top = y + 'px'; };
+  place($('orbHost'), LY.orb); place($('eorbHost'), LY.eorb);
+  const opt = { manual: true, theme: 'navy', time: 'morning', preserve: true, magnetic: false, reducedMotion: false };
+  orb = LTOrb.create($('orbHost'), Object.assign({ size: LY.orb[2] * 2 }, opt));
+  eorb = LTOrb.create($('eorbHost'), Object.assign({ size: LY.eorb[2] * 2 }, opt));
+}
+
+function orbState(t) {
+  const sp = speaker(t);
+  if (sp === 'g') return ['speaking', cl(env(t))];
+  if (sp === 'c') return ['listening', cl(env(t)) * .6];
+  const nextG = L.find(l => l.who === 'g' && l.t0 > t), prevC = L.filter(l => l.t1 <= t).pop();
+  if (nextG && prevC && prevC.who === 'c' && nextG.t0 - t < 1.2) return ['thinking', 0];
+  return ['idle', 0];
+}
+function stepOrbs(t) {
+  const dt = 1 / 30;
+  while (orbT + dt <= t + 1e-6) { const [s, l] = orbState(orbT); orb.setState(s); orb.setLevel(l);
+    for (const ln of L) if (ln.who === 'g' && orbT < ln.t0 && orbT + dt >= ln.t0) orb.ring(.8);
+    orb.step(dt); orbT += dt; }
+  while (eorbT + dt <= t + 1e-6) { eorb.setState('idle'); eorb.setLevel(0); if (eorbT < EC + .5 && eorbT + dt >= EC + .5) eorb.ring(.9); eorb.step(dt); eorbT += dt; }
 }
 
 window.renderAt = function (t) {
-  // drifting auras behind the glass
-  const A = (id, x, y) => { $(id).style.left = x + 'px'; $(id).style.top = y + 'px'; };
-  A('a1', -260 + 120 * Math.sin(t * .23), 120 + 90 * Math.cos(t * .19)); A('a2', 560 + 110 * Math.cos(t * .21), 760 + 140 * Math.sin(t * .17)); A('a3', -200 + 140 * Math.cos(t * .15), 1380 + 80 * Math.sin(t * .27));
+  const A = (id, x, y) => { $(id).style.left = x + 'px'; $(id).style.top = y + 'px'; }, ys = SQ ? 1080 / 1920 : 1;
+  A('a1', -260 + 120 * Math.sin(t * .23), (120 + 90 * Math.cos(t * .19)) * ys); A('a2', 560 + 110 * Math.cos(t * .21), (760 + 140 * Math.sin(t * .17)) * ys); A('a3', -200 + 140 * Math.cos(t * .15), (1380 + 80 * Math.sin(t * .27)) * ys);
   const out = ease((t - EC) / .55), inn = t => ease((t - EC - .35) / .6);
-  // scene in / out (per element, so the glass keeps refracting)
-  const intro = () => 1; // no fade-in: frame 1 doubles as the cover
-  [['logo', 0], ['kick', .08], ['hdr', .14], ['job', .3]].forEach(([id, d]) => { const e = $(id), k = intro(d) * (1 - out); e.style.opacity = k; e.style.transform = `translateY(${(1 - intro(d)) * 30 - out * 40}px)`; });
-  // header: state, timer, rings, waveform
-  const sp = speaker(t), nextG = L.find(l => l.who === 'g' && l.t0 > t), prevEnd = Math.max(...L.filter(l => l.t1 <= t).map(l => l.t1), -1);
-  let st = ['Speaking', '#F5A623'];
-  if (sp === 'c') st = ['Listening', '#2AA8F2']; else if (!sp) st = nextG && t > prevEnd && prevEnd > 0 ? ['Thinking…', '#9AA3AD'] : ['On call', '#1FA463'];
+  ['logo', 'kick', 'hdr', 'job'].forEach(id => { const e = $(id); e.style.opacity = 1 - out; e.style.transform = `translateY(${-out * 40}px)`; });
+  // header
+  const sp = speaker(t), [os] = orbState(t);
+  let st = { speaking: ['Speaking', '#F5A623'], listening: ['Listening', '#2AA8F2'], thinking: ['Thinking…', '#8A94A0'], idle: ['On call', '#1FA463'] }[os];
   if (t > TR.booked && !sp) st = ['Job booked', '#1FA463'];
   $('stxt').textContent = st[0]; $('stxt').style.color = st[1]; $('sdot').style.background = st[1];
-  const s = Math.floor(t); $('timer').textContent = '00:' + String(s).padStart(2, '0');
+  $('timer').textContent = '00:' + String(Math.floor(t)).padStart(2, '0');
   $('live').style.opacity = .45 + .55 * (0.5 + 0.5 * Math.cos(t * 4));
-  const ge = sp === 'g' ? env(t) : 0;
-  [['r1', 1.0 + .22 * ge, .7 * ge], ['r2', 1.0 + .42 * ge, .4 * ge]].forEach(([id, sc, op]) => { const r = $(id); r.style.left = 36 - 116 * (sc - 1) / 2 + 'px'; r.style.top = 36 - 116 * (sc - 1) / 2 + 'px'; r.style.width = r.style.height = 116 * sc + 'px'; r.style.opacity = op; });
-  BAR.forEach((b, i) => { const tt = t - (NB - 1 - i) * .045, e = cl(env(tt), 0, 1), who = speaker(tt);
-    b.style.height = 10 + 64 * Math.pow(e, .8) + 'px'; b.style.background = !who || e < .04 ? '#D9D6CF' : who === 'g' ? '#F5A623' : '#0D1B2A'; });
-  // chat bubbles: pop in at line start, words light up as spoken, column scrolls to keep the latest in view
-  const H = 880; let scroll = 0;
+  BAR.forEach((b, i) => { const tt = t - (LY.NB - 1 - i) * LY.wtail, e = cl(env(tt), 0, 1), who = speaker(tt);
+    b.style.height = (SQ ? 8 : 10) + (SQ ? 56 : 64) * Math.pow(e, .8) + 'px'; b.style.background = !who || e < .04 ? '#D9D6CF' : who === 'g' ? '#F5A623' : '#0D1B2A'; });
+  // orbs
+  stepOrbs(t); orb.render(); eorb.render();
+  const oh = $('orbHost'); oh.style.opacity = 1 - out; oh.style.transform = `translateY(${-out * 40}px)`;
+  // chat
+  const H = LY.chatH; let scroll = 0;
   L.forEach((l, i) => { const r = $('b' + i), a = l.t0 - .18, k = cl((t - a) / .4);
     r.style.visibility = t >= a ? 'visible' : 'hidden';
     r.style.opacity = ease(k) * (1 - out); r.style.transform = `translateY(${(1 - back(k)) * 40}px) scale(${.94 + .06 * back(k)})`; r.style.transformOrigin = l.who === 'g' ? '150px 100%' : '930px 100%';
-    r.querySelectorAll('.bub span').forEach((sp, j) => { sp.style.opacity = .2 + .8 * ease((t - l.words[j].t0 + .04) / .14); });
-    const target = Math.max(0, r._y + r._h - H + 10); if (t >= a) { const prev = i ? Math.max(0, $('b' + (i - 1))._y + $('b' + (i - 1))._h - H + 10) : 0; scroll = prev + (target - prev) * ease((t - a) / .45); } });
+    r.querySelectorAll('.bub span').forEach((s, j) => { s.style.opacity = .2 + .8 * ease((t - l.words[j].t0 + .04) / .14); });
+    const target = Math.max(0, r._y + r._h - H + 10); if (t >= a) { const pr = i ? Math.max(0, $('b' + (i - 1))._y + $('b' + (i - 1))._h - H + 10) : 0; scroll = pr + (target - pr) * ease((t - a) / .45); } });
   $('col').style.transform = `translateY(${-scroll}px)`;
-  L.forEach((l, i) => { const r = $('b' + i), y = r._y - scroll; if (t >= l.t0 - .18) r.style.opacity = parseFloat(r.style.opacity) * cl((y + r._h * .55) / (r._h * .55)); });
+  const src = orb.canvas, cw = src.width, sw = cw / 2.4 * 1.5, so = (cw - sw) / 2;
+  L.forEach((l, i) => { const r = $('b' + i), y = r._y - scroll; if (t >= l.t0 - .18) r.style.opacity = parseFloat(r.style.opacity) * cl((y + r._h * .55) / (r._h * .55));
+    if (l.who === 'g' && t >= l.t0 - .18) { const c = r.querySelector('canvas.av'), x = c.getContext('2d'); x.clearRect(0, 0, 152, 152); x.drawImage(src, so, so, sw, sw, 0, 0, 152, 152); } });
   // job card
   const fill = (id, at) => { const e = $(id), k = ease((t - at) / .4); e.querySelector('.ph').style.opacity = 1 - k; e.querySelector('.ph').style.backgroundPosition = `${(t * 500) % 600}px 0`;
     const v = e.querySelector('.jv'); v.style.opacity = k; v.style.transform = `translateX(${(1 - k) * 24}px)`; const ok = e.querySelector('.ok'); if (ok) { const q = back((t - at - .15) / .35); ok.style.opacity = cl(q); ok.style.transform = `scale(${cl(q, 0, 1.2)})`; } };
   fill('j0', TR.issue); fill('j1', TR.combi); fill('j2', TR.f28); fill('j3', TR.offer); fill('j4', TR.post);
   $('ign').style.opacity = ease((t - TR.ign) / .4);
-  const okSlot = $('j3').querySelector('.ok'); okSlot.style.opacity = t < TR.booked ? 0 : cl(back((t - TR.booked) / .35)); okSlot.style.transform = `scale(${t < TR.booked ? 0 : cl(back((t - TR.booked) / .35), 0, 1.2)})`;
-  const sl = $('slotp'); if (t < TR.booked) { sl.textContent = 'Offered'; sl.style.background = 'rgba(245,166,35,.18)'; sl.style.color = '#B86A08'; } else { sl.textContent = 'Booked'; sl.style.background = 'rgba(31,164,99,.14)'; sl.style.color = '#13804B'; }
-  sl.style.height = '34px'; sl.style.fontSize = '17px';
+  const okSlot = $('j3').querySelector('.ok'), q = cl(back((t - TR.booked) / .35), 0, 1.2); okSlot.style.opacity = t < TR.booked ? 0 : cl(q); okSlot.style.transform = `scale(${t < TR.booked ? 0 : q})`;
+  const sl = $('slotp'), bk = t >= TR.booked; sl.textContent = bk ? 'Booked' : 'Offered'; sl.style.background = bk ? 'rgba(31,164,99,.14)' : 'rgba(245,166,35,.18)'; sl.style.color = bk ? '#13804B' : '#B86A08';
   $('pdots').textContent = '.'.repeat(1 + Math.floor((t * 3) % 3));
-  const js = $('jstat'); const booked = t >= TR.booked;
-  js.innerHTML = booked ? '<i class="ph-fill ph-calendar-check" style="font-size:22px"></i>Booked in your diary' : '<i class="ph-fill ph-circle" style="font-size:12px"></i>Capturing details';
-  js.style.background = booked ? 'rgba(31,164,99,.14)' : 'rgba(245,166,35,.18)'; js.style.color = booked ? '#13804B' : '#B86A08';
+  const js = $('jstat');
+  js.innerHTML = bk ? `<i class="ph-fill ph-calendar-check" style="font-size:${SQ ? 18 : 22}px"></i>Booked in your diary` : `<i class="ph-fill ph-circle" style="font-size:${SQ ? 10 : 12}px"></i>Capturing details`;
+  js.style.background = bk ? 'rgba(31,164,99,.14)' : 'rgba(245,166,35,.18)'; js.style.color = bk ? '#13804B' : '#B86A08';
   // end card
-  [['elogo', 0], ['eh', .1], ['es', .25], ['c1', .45], ['c2', .52], ['c3', .59], ['c4', .66], ['eu', .85]].forEach(([id, d]) => { const k = inn(t - d); const e = $(id); e.style.opacity = k; e.style.transform = `translateY(${(1 - k) * 36}px)`; e.style.visibility = k > 0 ? 'visible' : 'hidden'; });
+  [['eorbHost', 0], ['eh', .12], ['es', .26], ['c1', .45], ['c2', .52], ['c3', .59], ['c4', .66], ['eu', .85], ['elogo', 1.0]].forEach(([id, d]) => { const k = inn(t - d), e = $(id);
+    e.style.opacity = k; e.style.transform = `translateY(${(1 - k) * 36}px)`; e.style.visibility = k > 0 ? 'visible' : 'hidden'; });
 };
 
 (async () => { for (const f of ["900 140px 'Inter Tight'", "800 48px 'Inter Tight'", "600 36px 'Inter Tight'", "italic 118px 'Instrument Serif'", "17px 'DM Mono'", "30px Phosphor-Fill", "30px Phosphor-Bold"]) await document.fonts.load(f); await document.fonts.ready;
