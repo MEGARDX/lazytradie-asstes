@@ -1,0 +1,197 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- 14 Dec carousel: "Closing over Christmas? Do these 4 things before you finish up." (owner's copy). 6 slides, 1080×1350, AU ($).
+     White theme, liquid-glass UI cards (owner's skill), owner's Christmas logo. Each tip gets one real-looking UI card.
+     Claims: tip 2's reminder is a text you send yourself (LazyTradie payment reminders aren't live). Only real product tie-in:
+     Admin Copilot makes invoices by voice with a card pay link. No claim that anything answers while the business is closed. -->
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@500&display=block" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{margin:0;background:#ddd}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Inter Tight',sans-serif;-webkit-font-smoothing:antialiased;color:#0D1B2A;background:linear-gradient(180deg,#FBFAF7,#F4F1EA);margin-bottom:20px}
+.abs{position:absolute}
+.mono{font-family:'DM Mono',monospace;letter-spacing:.2em;text-transform:uppercase}
+.serif{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400}
+.aura{position:absolute;border-radius:50%;filter:blur(90px)}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(13,27,42,.085) 1.6px,transparent 1.8px);background-size:34px 34px}
+.gl{position:absolute;isolation:isolate;overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.68),rgba(255,255,255,.32));
+  box-shadow:0 26px 56px -18px rgba(13,27,42,.22),inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 0 0 1.3px rgba(255,255,255,.75)}
+.logo{position:absolute;left:64px;top:60px;width:200px}
+.pg{position:absolute;right:64px;top:72px;font-size:17px;color:rgba(13,27,42,.55)}
+.num{position:absolute;left:58px;top:128px;font-size:230px;line-height:.8;color:#E8901A;letter-spacing:-.02em}
+.h{position:absolute;left:64px;top:356px;width:960px;font-size:80px;font-weight:900;line-height:.98;letter-spacing:-.042em;word-spacing:.08em}
+.b{position:absolute;left:64px;width:900px;font-size:33px;font-weight:500;line-height:1.38;letter-spacing:-.015em;color:rgba(13,27,42,.74)}
+.card{left:64px;width:952px;border-radius:44px;padding:34px 38px}
+.ic{width:56px;height:56px;border-radius:28px;display:flex;align-items:center;justify-content:center;font-size:29px;color:#fff;flex:none}
+.pill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:20px;font-size:19px;font-weight:700;white-space:nowrap}
+.ch{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.ch b{font-size:30px;font-weight:800;letter-spacing:-.025em}
+.row{display:flex;align-items:center;height:84px;border-top:1px solid rgba(13,27,42,.08);gap:18px}
+.row .t{font-size:27px;font-weight:700;letter-spacing:-.015em}
+.row .m{font-size:20px;color:rgba(13,27,42,.5);margin-top:3px}
+.row .amt{margin-left:auto;font-size:30px;font-weight:800;letter-spacing:-.02em}
+.swipe{position:absolute;right:64px;bottom:60px;display:flex;align-items:center;gap:10px;font-size:17px;color:rgba(13,27,42,.55)}
+.chip{position:absolute;height:70px;border-radius:35px;display:flex;align-items:center;gap:12px;padding:0 26px 0 10px;white-space:nowrap;font-size:25px;font-weight:700;letter-spacing:-.01em}
+.chip .ic{width:52px;height:52px;font-size:26px}
+</style></head><body>
+
+<!-- ============ 1 · COVER ============ -->
+<div class="s" id="s1">
+  <div class="aura" style="left:-220px;top:-120px;width:720px;height:620px;background:rgba(245,166,35,.30)"></div>
+  <div class="aura" style="right:-240px;top:300px;width:720px;height:640px;background:rgba(179,18,46,.13)"></div>
+  <div class="aura" style="left:-160px;top:980px;width:760px;height:560px;background:rgba(42,168,242,.20)"></div>
+  <div class="dots"></div>
+  <img class="abs" src="img/logo_xmas.png" style="left:390px;top:58px;width:300px">
+  <!-- hanging shop sign -->
+  <svg class="abs" style="left:0;top:0" width="1080" height="420"><circle cx="540" cy="168" r="9" fill="#0D1B2A"/><path d="M 540 168 L 318 268 M 540 168 L 762 268" stroke="#0D1B2A" stroke-width="3" fill="none"/></svg>
+  <div class="gl" id="sign" data-lg style="left:270px;top:250px;width:540px;height:290px;border-radius:36px;transform:rotate(-3deg);text-align:center;padding-top:34px">
+    <div class="serif" style="font-size:44px;line-height:1">Sorry, we're</div>
+    <div style="font-size:132px;font-weight:900;letter-spacing:-.04em;line-height:1;color:#B3122E;margin-top:6px">CLOSED</div>
+    <div class="mono" style="font-size:19px;color:rgba(13,27,42,.6);margin-top:12px">Back in January</div>
+  </div>
+  <div class="abs" style="left:0;right:0;top:612px;text-align:center;line-height:.95">
+    <div style="font-size:104px;font-weight:900;letter-spacing:-.046em;word-spacing:.1em">Closing over</div>
+    <div class="serif" style="font-size:136px;color:#E8901A;margin-top:4px">Christmas?</div>
+  </div>
+  <div class="abs" style="left:0;right:0;top:890px;text-align:center;font-size:36px;font-weight:600;letter-spacing:-.02em;color:rgba(13,27,42,.75)">Do these 4 things before you finish up.</div>
+  <div class="gl chip" id="p1" data-lg style="top:990px"><div class="ic" style="background:#F5A623"><i class="ph-fill ph-receipt"></i></div>Send your invoices</div>
+  <div class="gl chip" id="p2" data-lg style="top:990px"><div class="ic" style="background:#E0218A"><i class="ph-fill ph-chat-circle-text"></i></div>Chase what's owed</div>
+  <div class="gl chip" id="p3" data-lg style="top:1080px"><div class="ic" style="background:#1FA463"><i class="ph-fill ph-piggy-bank"></i></div>Cover the gap</div>
+  <div class="gl chip" id="p4" data-lg style="top:1080px"><div class="ic" style="background:#2AA8F2"><i class="ph-fill ph-calendar-check"></i></div>Line up week one</div>
+  <div class="abs mono" style="left:0;right:0;top:1218px;text-align:center;font-size:17px;color:rgba(13,27,42,.55)">Swipe for the checklist &nbsp;→</div>
+</div>
+
+<!-- ============ 2 · INVOICES ============ -->
+<div class="s" id="s2">
+  <div class="aura" style="right:-220px;top:-140px;width:700px;height:600px;background:rgba(245,166,35,.30)"></div>
+  <div class="aura" style="left:-260px;top:820px;width:760px;height:620px;background:rgba(42,168,242,.22)"></div>
+  <div class="aura" style="right:-160px;top:1000px;width:520px;height:460px;background:rgba(179,18,46,.10)"></div>
+  <div class="dots"></div>
+  <img class="logo" src="img/logo_xmas.png"><div class="pg mono">Checklist · 1 / 4</div>
+  <div class="num serif">01</div>
+  <div class="h">Send your invoices before you close.</div>
+  <div class="b" style="top:550px">Anything you've finished, invoice it now. Customers pay slowly over the holidays, and a late invoice means a late January.</div>
+  <div class="gl card" data-lg style="top:820px;height:400px">
+    <div class="ch"><div class="ic" style="background:#F5A623"><i class="ph-fill ph-receipt"></i></div><b>Finished jobs</b><div class="pill" style="margin-left:auto;background:rgba(245,166,35,.18);color:#B86A08">Invoice before you close</div></div>
+    <div class="row"><div><div class="t">Kitchen rewire</div><div class="m">Hughes · INV-1042</div></div><div class="amt">$2,180</div><div class="pill" style="background:rgba(31,164,99,.14);color:#13804B"><i class="ph-bold ph-check"></i>Sent</div></div>
+    <div class="row"><div><div class="t">Smoke alarm upgrade</div><div class="m">Patel · INV-1043</div></div><div class="amt">$420</div><div class="pill" style="background:rgba(31,164,99,.14);color:#13804B"><i class="ph-bold ph-check"></i>Sent</div></div>
+    <div class="row"><div><div class="t">Hot water swap</div><div class="m">Nguyen · INV-1044</div></div><div class="amt">$1,640</div><div class="pill" style="background:#0D1B2A;color:#fff">Send now <i class="ph-bold ph-arrow-right" style="color:#F5A623"></i></div></div>
+  </div>
+  <div class="swipe mono">Swipe →</div>
+</div>
+
+<!-- ============ 3 · CHASE ============ -->
+<div class="s" id="s3">
+  <div class="aura" style="left:-240px;top:-120px;width:700px;height:600px;background:rgba(224,33,138,.12)"></div>
+  <div class="aura" style="right:-240px;top:760px;width:760px;height:640px;background:rgba(245,166,35,.30)"></div>
+  <div class="aura" style="left:-200px;top:1060px;width:560px;height:440px;background:rgba(42,168,242,.18)"></div>
+  <div class="dots"></div>
+  <img class="logo" src="img/logo_xmas.png"><div class="pg mono">Checklist · 2 / 4</div>
+  <div class="num serif">02</div>
+  <div class="h">Chase what's owed.</div>
+  <div class="b" style="top:470px">One polite reminder this week can be the difference between a calm January and a stressful one.</div>
+  <div class="gl card" data-lg style="top:700px;height:500px">
+    <div class="ch"><div class="ic" style="background:#E0218A"><i class="ph-fill ph-chat-circle-text"></i></div><b>Sarah · Bathroom reno</b><div class="pill" style="margin-left:auto;background:rgba(13,27,42,.07);color:rgba(13,27,42,.6)">Text message</div></div>
+    <div class="mono" style="font-size:16px;color:rgba(13,27,42,.45);margin:6px 0 14px">Copy this one</div>
+    <div style="margin-left:auto;width:740px;background:linear-gradient(180deg,#1C2E44,#0D1B2A);color:#fff;border-radius:34px 34px 10px 34px;padding:30px 34px;font-size:33px;font-weight:500;line-height:1.36;letter-spacing:-.01em;box-shadow:0 20px 40px -18px rgba(13,27,42,.5)">
+      Hi Sarah, hope the new bathroom's treating you well! Just a friendly reminder that invoice #1038 for $640 is still open. Here's the link to pay by card. Cheers, Jack
+    </div>
+    <div style="text-align:right;font-size:18px;color:rgba(13,27,42,.45);margin-top:12px">Delivered</div>
+  </div>
+  <div class="swipe mono">Swipe →</div>
+</div>
+
+<!-- ============ 4 · THE GAP ============ -->
+<div class="s" id="s4">
+  <div class="aura" style="right:-220px;top:-100px;width:700px;height:600px;background:rgba(31,164,99,.14)"></div>
+  <div class="aura" style="left:-260px;top:760px;width:760px;height:640px;background:rgba(245,166,35,.30)"></div>
+  <div class="aura" style="right:-200px;top:1040px;width:600px;height:480px;background:rgba(42,168,242,.20)"></div>
+  <div class="dots"></div>
+  <img class="logo" src="img/logo_xmas.png"><div class="pg mono">Checklist · 3 / 4</div>
+  <div class="num serif">03</div>
+  <div class="h">Put money aside for the gap.</div>
+  <div class="b" style="top:550px">Work out what January costs you before you switch off.</div>
+  <div class="gl card" data-lg style="top:700px;height:540px">
+    <div class="ch"><div class="ic" style="background:#1FA463"><i class="ph-fill ph-piggy-bank"></i></div><b>What January costs</b><div class="pill" style="margin-left:auto;background:rgba(13,27,42,.07);color:rgba(13,27,42,.6)">Example</div></div>
+    <div class="row" style="height:66px"><div class="t">Wages</div><div class="amt">$6,400</div></div>
+    <div class="row" style="height:66px"><div class="t">Rent</div><div class="amt">$1,800</div></div>
+    <div class="row" style="height:66px"><div class="t">The van</div><div class="amt">$950</div></div>
+    <div class="row" style="height:66px"><div class="t">Insurance</div><div class="amt">$420</div></div>
+    <div class="row" style="height:96px;border-top:2px solid rgba(13,27,42,.85)"><div class="t" style="font-size:30px;font-weight:800">Put aside now</div><div class="amt" style="font-size:52px;font-weight:900;color:#E8901A;letter-spacing:-.035em">$9,570</div></div>
+  </div>
+  <div class="swipe mono">Swipe →</div>
+</div>
+
+<!-- ============ 5 · WEEK ONE ============ -->
+<div class="s" id="s5">
+  <div class="aura" style="left:-220px;top:-120px;width:700px;height:600px;background:rgba(42,168,242,.22)"></div>
+  <div class="aura" style="right:-260px;top:780px;width:760px;height:640px;background:rgba(245,166,35,.30)"></div>
+  <div class="aura" style="left:-200px;top:1060px;width:560px;height:440px;background:rgba(179,18,46,.10)"></div>
+  <div class="dots"></div>
+  <img class="logo" src="img/logo_xmas.png"><div class="pg mono">Checklist · 4 / 4</div>
+  <div class="num serif">04</div>
+  <div class="h">Line up your first week back.</div>
+  <div class="b" style="top:550px">Book in a couple of customers for when you reopen, so you're not starting from zero.</div>
+  <div class="gl card" data-lg style="top:760px;height:480px">
+    <div class="ch"><div class="ic" style="background:#2AA8F2"><i class="ph-fill ph-calendar-check"></i></div><b>First week back</b><div class="pill" style="margin-left:auto;background:rgba(31,164,99,.14);color:#13804B">3 jobs booked</div></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
+      <div><div class="mono" style="font-size:17px;color:rgba(13,27,42,.5);margin-bottom:12px">Mon</div>
+        <div style="background:rgba(31,164,99,.12);border-left:5px solid #1FA463;border-radius:16px;padding:16px 18px"><div style="font-size:19px;color:rgba(13,27,42,.55)">7:30 am</div><div style="font-size:25px;font-weight:800;letter-spacing:-.015em;margin-top:4px">Aircon service</div><div style="font-size:19px;color:rgba(13,27,42,.6);margin-top:4px">Lee · Box Hill</div></div></div>
+      <div><div class="mono" style="font-size:17px;color:rgba(13,27,42,.5);margin-bottom:12px">Tue</div>
+        <div style="background:rgba(31,164,99,.12);border-left:5px solid #1FA463;border-radius:16px;padding:16px 18px"><div style="font-size:19px;color:rgba(13,27,42,.55)">9:00 am</div><div style="font-size:25px;font-weight:800;letter-spacing:-.015em;margin-top:4px">Switchboard quote</div><div style="font-size:19px;color:rgba(13,27,42,.6);margin-top:4px">Brown · Coburg</div></div></div>
+      <div><div class="mono" style="font-size:17px;color:rgba(13,27,42,.5);margin-bottom:12px">Wed</div>
+        <div style="background:rgba(31,164,99,.12);border-left:5px solid #1FA463;border-radius:16px;padding:16px 18px"><div style="font-size:19px;color:rgba(13,27,42,.55)">8:00 am</div><div style="font-size:25px;font-weight:800;letter-spacing:-.015em;margin-top:4px">Downlights install</div><div style="font-size:19px;color:rgba(13,27,42,.6);margin-top:4px">Costa · Northcote</div></div></div>
+    </div>
+    <div style="margin-top:26px;height:64px;border-radius:18px;border:2px dashed rgba(13,27,42,.15);display:flex;align-items:center;justify-content:center;gap:10px;font-size:22px;font-weight:600;color:rgba(13,27,42,.45)"><i class="ph-bold ph-plus"></i>Room for a couple more</div>
+  </div>
+  <div class="swipe mono">Swipe →</div>
+</div>
+
+<!-- ============ 6 · CTA ============ -->
+<div class="s" id="s6">
+  <div class="aura" style="left:-220px;top:-120px;width:760px;height:640px;background:rgba(245,166,35,.30)"></div>
+  <div class="aura" style="right:-240px;top:620px;width:760px;height:640px;background:rgba(42,168,242,.22)"></div>
+  <div class="aura" style="left:-160px;top:1050px;width:600px;height:460px;background:rgba(179,18,46,.10)"></div>
+  <div class="dots"></div>
+  <img class="abs" src="img/logo_xmas.png" style="left:390px;top:58px;width:300px">
+  <div class="abs" style="left:64px;right:64px;top:196px;text-align:center;line-height:1">
+    <div style="font-size:78px;font-weight:900;letter-spacing:-.042em;word-spacing:.08em">Hoping there's enough in the account</div>
+    <div class="serif" style="font-size:112px;color:#E8901A;margin-top:6px">isn't a plan.</div>
+  </div>
+  <div class="abs" style="left:110px;right:110px;top:492px;text-align:center;font-size:33px;font-weight:500;line-height:1.38;letter-spacing:-.015em;color:rgba(13,27,42,.74)">A bit of planning now means you can actually enjoy the break.</div>
+  <!-- product tie-in: tip 01 by voice -->
+  <div class="gl card" data-lg style="top:610px;height:330px">
+    <div class="mono" style="font-size:16px;color:rgba(13,27,42,.5)">Tip 01, done by voice · Admin Copilot</div>
+    <div style="display:flex;align-items:center;gap:14px;margin-top:20px">
+      <div class="ic" style="background:#0D1B2A"><i class="ph-fill ph-microphone"></i></div>
+      <div style="background:#0D1B2A;color:#fff;border-radius:26px 26px 26px 8px;padding:16px 24px;font-size:27px;font-weight:600;letter-spacing:-.01em">“Invoice the Nguyen hot water job, $1,640.”</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px;margin-top:18px;justify-content:flex-end">
+      <div style="background:rgba(255,255,255,.85);border-radius:26px 26px 8px 26px;padding:16px 24px;font-size:27px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:12px;box-shadow:0 10px 24px -12px rgba(13,27,42,.25)"><i class="ph-fill ph-check-circle" style="color:#1FA463;font-size:30px"></i>Invoice ready, card pay link added</div>
+    </div>
+    <div style="font-size:20px;color:rgba(13,27,42,.5);margin-top:16px;text-align:right">You tap confirm before it goes out.</div>
+  </div>
+  <div class="gl chip" id="o1" data-lg style="top:980px"><div class="ic" style="background:#F5A623"><i class="ph-fill ph-gift"></i></div>14 days free</div>
+  <div class="gl chip" id="o2" data-lg style="top:980px"><div class="ic" style="background:#E0218A"><i class="ph-fill ph-credit-card"></i></div>No card</div>
+  <div class="gl chip" id="o3" data-lg style="top:980px"><div class="ic" style="background:#2AA8F2"><i class="ph-bold ph-currency-dollar"></i></div>$0 setup</div>
+  <div class="gl chip" id="o4" data-lg style="top:980px"><div class="ic" style="background:#1FA463"><i class="ph-fill ph-lock-simple-open"></i></div>No lock-in</div>
+  <div class="abs" style="left:0;right:0;top:1112px;text-align:center">
+    <div style="font-size:40px;font-weight:800;letter-spacing:-.03em">Closing this year, or working through?</div>
+    <div style="font-size:28px;font-weight:600;color:#E8901A;margin-top:12px;display:flex;justify-content:center;align-items:center;gap:10px">Tell us in the comments <i class="ph-bold ph-arrow-down"></i></div>
+  </div>
+  <div class="abs mono" style="left:0;right:0;top:1262px;text-align:center;font-size:17px;color:rgba(13,27,42,.5)">lazytradie.com.au</div>
+</div>
+
+<script src="liquid-glass.js"></script>
+<script>
+(async () => { for (const f of ["900 104px 'Inter Tight'", "500 33px 'Inter Tight'", "italic 136px 'Instrument Serif'", "17px 'DM Mono'", "30px Phosphor-Fill", "30px Phosphor-Bold"]) await document.fonts.load(f); await document.fonts.ready;
+  await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => i.onload = i.onerror = r)));
+  const row = (ids, gap = 16) => { const cs = ids.map(id => document.getElementById(id)), tot = cs.reduce((a, c) => a + c.offsetWidth, 0) + gap * (cs.length - 1); let x = (1080 - tot) / 2; cs.forEach(c => { c.style.left = x + 'px'; x += c.offsetWidth + gap; }); };
+  row(['p1', 'p2']); row(['p3', 'p4']); row(['o1', 'o2', 'o3', 'o4'], 14);
+  document.querySelectorAll('[data-lg]').forEach(g => liquidGlass(g, { scale: g.classList.contains('chip') ? -60 : -90, chroma: 4, blur: 7 }));
+  await new Promise(r => setTimeout(r, 500)); document.body.dataset.ready = '1'; })();
+</script>
+</body></html>
